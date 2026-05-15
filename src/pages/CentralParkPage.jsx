@@ -26,43 +26,43 @@ const CentralParkPage = () => {
     { title: "Scenic Corners", icon: "Palette" },
   ];
 
-  const seasonalMoments = [
-    {
-      season: "Spring",
-      title: "Fresh Mornings & New Energy",
-      description:
-        "As Hyderabad eases into pleasant mornings, Central Park comes alive with walks, light workouts, and open-air gatherings. Landscaped greens and shaded paths make every start to the day feel calm and intentional.",
-      withBottomPadding: true,
-    },
-    {
-      season: "Summer",
-      title: "Shaded Retreats & Evenings Outdoors",
-      description:
-        "In warmer months, tree cover, seating decks, and breezy lounge zones create comfortable pockets through the day. Sunset becomes the highlight, with residents gathering for relaxed conversations and family time.",
-      withBottomPadding: true,
-    },
-    {
-      season: "Monsoon",
-      title: "Rain-Kissed Greens & Quiet Walks",
-      description:
-        "During the rains, the park feels richer and more vibrant. Water-edge views, refreshed lawns, and softened light create a restorative environment that invites slower, mindful movement.",
-      withBottomPadding: true,
-    },
-    {
-      season: "Winter",
-      title: "Crisp Air & Community Moments",
-      description:
-        "Cooler evenings turn Central Park into a social heart within Aarunya. From kids at play to residents on leisurely strolls, the space supports daily routines and meaningful connections.",
-      withBottomPadding: true,
-    },
-    {
-      season: "Every Day",
-      title: "The Living Core of Aarunya",
-      description:
-        "More than a landscape feature, this park is where wellness, leisure, and neighborhood life come together. It is designed to remain relevant through every season and every stage of daily life in Hyderabad.",
-      withBottomPadding: false,
-    },
-  ];
+  // const seasonalMoments = [
+  //   {
+  //     season: "Spring",
+  //     title: "Fresh Mornings & New Energy",
+  //     description:
+  //       "As Hyderabad eases into pleasant mornings, Central Park comes alive with walks, light workouts, and open-air gatherings. Landscaped greens and shaded paths make every start to the day feel calm and intentional.",
+  //     withBottomPadding: true,
+  //   },
+  //   {
+  //     season: "Summer",
+  //     title: "Shaded Retreats & Evenings Outdoors",
+  //     description:
+  //       "In warmer months, tree cover, seating decks, and breezy lounge zones create comfortable pockets through the day. Sunset becomes the highlight, with residents gathering for relaxed conversations and family time.",
+  //     withBottomPadding: true,
+  //   },
+  //   {
+  //     season: "Monsoon",
+  //     title: "Rain-Kissed Greens & Quiet Walks",
+  //     description:
+  //       "During the rains, the park feels richer and more vibrant. Water-edge views, refreshed lawns, and softened light create a restorative environment that invites slower, mindful movement.",
+  //     withBottomPadding: true,
+  //   },
+  //   {
+  //     season: "Winter",
+  //     title: "Crisp Air & Community Moments",
+  //     description:
+  //       "Cooler evenings turn Central Park into a social heart within Aarunya. From kids at play to residents on leisurely strolls, the space supports daily routines and meaningful connections.",
+  //     withBottomPadding: true,
+  //   },
+  //   {
+  //     season: "Every Day",
+  //     title: "The Living Core of Aarunya",
+  //     description:
+  //       "More than a landscape feature, this park is where wellness, leisure, and neighborhood life come together. It is designed to remain relevant through every season and every stage of daily life in Hyderabad.",
+  //     withBottomPadding: false,
+  //   },
+  // ];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -152,8 +152,8 @@ const CentralParkPage = () => {
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=1920&h=1080&fit=crop"
-            alt="Central Park Hero"
+            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&h=1080&fit=crop"
+            alt="Lush biophilic park with winding lagoon"
             className="w-full h-full object-cover opacity-100"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-main-bg"></div>
@@ -268,15 +268,15 @@ const CentralParkPage = () => {
             </div>
             <div className="hidden md:block w-1/2 h-full relative">
               <img
-                src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=1200&h=1200&fit=crop"
+                src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=1200&h=1200&fit=crop"
                 className="w-full h-full object-cover"
-                alt="Boating"
+                alt="Lagoon-style water amenity"
               />
               <div className="absolute inset-0 bg-black/20" />
             </div>
           </div>
 
-          {/* Panel 2: Running */}
+          {/* Panel 2: Sun Deck */}
           <div className="activity-panel w-screen h-full flex relative">
             <div className="w-full md:w-1/2 h-full bg-emerald-700 flex items-center justify-center p-12 md:p-24">
               <div className="text-white max-w-xl">
@@ -293,15 +293,15 @@ const CentralParkPage = () => {
             </div>
             <div className="hidden md:block w-1/2 h-full relative">
               <img
-                src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=1200&h=1200&fit=crop"
+                src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&h=1200&fit=crop"
                 className="w-full h-full object-cover"
-                alt="Running"
+                alt="Sun deck at an Indian-style resort poolside"
               />
               <div className="absolute inset-0 bg-black/20" />
             </div>
           </div>
 
-          {/* Panel 3: Picnicking */}
+          {/* Panel 3: Arch Bridge */}
           <div className="activity-panel w-screen h-full flex relative">
             <div className="w-full md:w-1/2 h-full bg-emerald-600 flex items-center justify-center p-12 md:p-24">
               <div className="text-white max-w-xl">
@@ -319,9 +319,9 @@ const CentralParkPage = () => {
             </div>
             <div className="hidden md:block w-1/2 h-full relative">
               <img
-                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=1200&fit=crop"
+                src="https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=1200&h=1200&fit=crop"
                 className="w-full h-full object-cover"
-                alt="Picnicking"
+                alt="Arch bridge over water"
               />
               <div className="absolute inset-0 bg-black/20" />
             </div>
@@ -330,7 +330,7 @@ const CentralParkPage = () => {
       </section>
 
       {/* Seasonal Experiences Section */}
-      <section className="timeline-section bg-white text-dark-brown py-20 md:py-32">
+      {/* <section className="timeline-section bg-white text-dark-brown py-20 md:py-32">
         <div className="max-w-5xl mx-auto px-6 md:px-12">
           <h2 className="text-5xl md:text-7xl font-bold text-center mb-20">
             Aarunya Central Park, All Year
@@ -354,7 +354,7 @@ const CentralParkPage = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       <LocationFooterSection />
     </main>

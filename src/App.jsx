@@ -23,6 +23,7 @@ import SpecificationsTeaserSection from "./sections/SpecificationsTeaserSection"
 import InteractiveLightCursor from "./components/InteractiveLightCursor";
 import SplashScreen from "./components/SplashScreen";
 import { useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
@@ -103,6 +104,7 @@ const App = () => {
         <Route path="/site-scan" element={<SiteScanPage />} />
         <Route path="/specifications" element={<SpecificationsPage />} />
       </Routes>
+      <Analytics />
     </Router>
   );
 };
