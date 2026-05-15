@@ -1,0 +1,110 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import NavBar from "./components/NavBar";
+import HeroSection from "./sections/HeroSection";
+import { ScrollSmoother, ScrollTrigger } from "gsap/all";
+import gsap from "gsap";
+import VillaShowcaseSection from "./sections/VillaShowcaseSection";
+import VillaShowcaseMobileSection from "./sections/VillaShowcaseMobileSection";
+import { useGSAP } from "@gsap/react";
+import ProjectHighlightsSection from "./sections/ProjectHighlightsSection";
+import AarunyaVisionSection from "./sections/AarunyaVisionSection";
+import LifestyleBenefitsSection from "./sections/LifestyleBenefitsSection";
+import ResidentTestimonialsSection from "./sections/ResidentTestimonialsSection";
+import LocationFooterSection from "./sections/LocationFooterSection";
+import { useMediaQuery } from "react-responsive";
+import VillaDetail from "./pages/VillaDetail";
+import ClubhousePage from "./pages/ClubhousePage";
+import ClubAmenitiesSection from "./sections/ClubAmenitiesSection";
+import CentralParkPage from "./pages/CentralParkPage";
+import CentralParkSection from "./sections/CentralParkSection";
+import SiteScanPage from "./pages/SiteScanPage";
+import SpecificationsPage from "./pages/SpecificationsPage";
+import SpecificationsTeaserSection from "./sections/SpecificationsTeaserSection";
+import InteractiveLightCursor from "./components/InteractiveLightCursor";
+import SplashScreen from "./components/SplashScreen";
+import { useState } from "react";
+
+
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+
+// Home Page Component
+const HomePage = () => {
+  const isDesktop = useMediaQuery({
+    query: "(min-width: 1025px)",
+  });
+
+  useGSAP(() => {
+    // Only enable ScrollSmoother on desktop for better performance
+    if (isDesktop) {
+      ScrollSmoother.create({
+        smooth: 3,
+        effects: true,
+      });
+    }
+  }, [isDesktop]);
+
+  return (
+    <main className="w-full max-w-full overflow-x-hidden">
+      <NavBar />
+      {isDesktop ? (
+        <div id="smooth-wrapper">
+          <div id="smooth-content">
+            <HeroSection />
+            <ProjectHighlightsSection />
+            <AarunyaVisionSection />
+            <VillaShowcaseSection />
+
+            <ClubAmenitiesSection />
+            <CentralParkSection />
+            <SpecificationsTeaserSection />
+
+            <div>
+              <LifestyleBenefitsSection />
+              <ResidentTestimonialsSection />
+            </div>
+
+            <LocationFooterSection />
+          </div>
+        </div>
+      ) : (
+        <>
+          <HeroSection />
+          <ProjectHighlightsSection />
+          <AarunyaVisionSection />
+          <VillaShowcaseMobileSection />
+          <ClubAmenitiesSection />
+          <CentralParkSection />
+          <SpecificationsTeaserSection />
+          <div>
+            <LifestyleBenefitsSection />
+            <ResidentTestimonialsSection />
+          </div>
+
+          <LocationFooterSection />
+        </>
+      )}
+    </main>
+  );
+};
+
+// Main App Component with Routing
+const App = () => {
+  const [splashDone, setSplashDone] = useState(false);
+
+  return (
+    <Router>
+      {!splashDone && <SplashScreen onDone={() => setSplashDone(true)} />}
+      <InteractiveLightCursor />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/villa/:villaId" element={<VillaDetail />} />
+        <Route path="/clubhouse" element={<ClubhousePage />} />
+        <Route path="/central-park" element={<CentralParkPage />} />
+        <Route path="/site-scan" element={<SiteScanPage />} />
+        <Route path="/specifications" element={<SpecificationsPage />} />
+      </Routes>
+    </Router>
+  );
+};
+
+export default App;
