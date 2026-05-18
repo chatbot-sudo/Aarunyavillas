@@ -159,12 +159,12 @@ const CentralParkPage = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-main-bg"></div>
         </div>
 
-        <div className="relative z-10 text-center px-4 max-w-7xl mx-auto">
-          <h1 className="hero-title text-[12vw] leading-[0.8] font-bold text-milk uppercase tracking-tighter mix-blend-overlay whitespace-nowrap">
+        <div className="relative z-10 w-full px-4 flex flex-col items-center">
+          <h1 className="hero-title text-[12vw] leading-[0.8] font-bold text-milk uppercase tracking-tighter mix-blend-overlay whitespace-nowrap text-center">
             BIOPHILIC Park
           </h1>
-          <p className="text-lg md:text-xl text-milk font-light mt-8 opacity-90 leading-relaxed max-w-4xl mx-auto">
-            A life Rooted in Nature, spread across 4 acres at the heart of Aarunya Villas. 
+          <p className="text-lg md:text-xl text-milk font-light mt-8 opacity-90 leading-relaxed max-w-4xl text-center">
+            A life Rooted in Nature, spread across 4 acres at the heart of Aarunya Villas.
           </p>
         </div>
       </section>
