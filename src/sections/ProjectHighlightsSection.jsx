@@ -231,7 +231,7 @@ const ProjectHighlightsSection = () => {
           </div>
         )}
 
-        {!isMobile && (
+        {/* {!isMobile && (
           <div className="flex justify-center md:justify-end items-start md:items-center w-full md:w-auto translate-y-0 md:translate-y-5 mt-4 sm:mt-6 md:mt-0 md:pr-4 lg:pr-8">
             <div className="w-full max-w-sm sm:max-w-md md:max-w-md lg:max-w-lg bg-[#e8f5e8]/80 backdrop-blur-sm md:rounded-2xl md:px-6 md:py-4 lg:px-8 lg:py-5">
               <ul className="highlights-paragraph text-xs sm:text-sm md:text-sm lg:text-base text-center md:text-right font-paragraph leading-relaxed space-y-1 md:space-y-1.5 list-none">
@@ -241,7 +241,7 @@ const ProjectHighlightsSection = () => {
               </ul>
             </div>
           </div>
-        )}
+        )} */}
 
         {isMobile ? (
           <div className="w-full px-3 mt-1">

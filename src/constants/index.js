@@ -36,11 +36,11 @@ const villaProfiles = [
 
 // Key Amenities & Features
 const projectHighlights = [
-  { label: "Total Villas", amount: "322" },
-  { label: "Club Aarunya", amount: "50,000 sq.ft" },
   { label: "Total Acres", amount: "45" },
+  { label: "Total Villas", amount: "322" },
   { label: "Plot Sizes", amount: "383-720 sq.yds" },
-  { label: "Township", amount: "500 Acres" },
+  { label: "Building Area", amount: "5,650-7,150 sq.ft" },
+  { label: "Club Aarunya", amount: "50,000 sq.ft" },
 ];
 
 // Resident Testimonial cards

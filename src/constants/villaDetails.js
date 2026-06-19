@@ -19,7 +19,7 @@ export const villaDetails = {
     },
 
     overview: {
-      title: "अर्ण",
+      title: "ARNA",
       description: "ARNA is crafted for those who value presence, permanence, and quiet confidence. Drawing inspiration from the grounding strength of mountains, these homes embody structure, depth, and a sense of lasting achievement. The design language leans towards bold forms, defined spaces, and a layout that offers both privacy and purpose. Every element is intentional, creating a home that feels secure yet expansive, refined yet powerful. It becomes a reflection of your journey, your milestones, and the life you’ve built. Here, stability isn’t just structural; it’s emotional, offering a space that stands strong through time.",
       highlights: [
         "Largest villa configuration in the township",
@@ -31,14 +31,14 @@ export const villaDetails = {
     },
 
     specifications: {
-      bedrooms: "5 BHK + Study",
-      bathrooms: "6 Bathrooms",
+      bedrooms: "5 BHK + flex space",
+      bathrooms: "5 Bathrooms",
       floors: "G+2 with Terrace",
       parking: "4 Car Parking",
       balconies: "4 Large Balconies",
       servant: "Separate Servant Quarter",
-      orientation: "East Facing (Vastu Compliant)",
-      ceiling: "12 ft High Ceilings",
+      orientation: "Multiple Orientations Available",
+      ceiling: "13 ft High Ceilings",
     },
 
     features: [
@@ -150,7 +150,7 @@ export const villaDetails = {
     },
 
     overview: {
-      title: "औरा",
+      title: "Aura",
       description: "AURA is designed as an expression of presence, where space, light, and atmosphere come together to create an elevated living experience. These homes are less about boundaries and more about how a space feels when you enter it. With thoughtfully curated volumes, open transitions, and an emphasis on ambience, AURA becomes a stage where your lifestyle naturally takes center stage. It’s where design amplifies energy, where every corner feels intentional, and where the environment responds to you. Subtle yet striking, AURA transforms everyday living into something more refined, more expressive, and effortlessly distinguished.",
       highlights: [
         "Contemporary architectural design",
@@ -162,14 +162,14 @@ export const villaDetails = {
     },
 
     specifications: {
-      bedrooms: "4 BHK + Study",
-      bathrooms: "5 Bathrooms",
+      bedrooms: "4 BHK + flex space",
+      bathrooms: "4 Bathrooms",
       floors: "G+2 with Terrace",
-      parking: "3 Car Parking",
+      parking: "4 Car Parking",
       balconies: "3 Balconies",
-      servant: "Servant Room",
-      orientation: "North-East Facing",
-      ceiling: "11 ft High Ceilings",
+      servant: "Separate Servant Quarter",
+      orientation: "Multiple Orientations Available",
+      ceiling: "13 ft High Ceilings",
     },
 
     features: [
@@ -281,7 +281,7 @@ export const villaDetails = {
     },
 
     overview: {
-      title: "ऐरा",
+      title: "Aira",
       description: "AIRA is envisioned as the first chapter of a refined living experience where openness, movement, and light define the rhythm of everyday life. Inspired by the fluidity of water and the gentle flow of air, these homes are designed to feel breathable, calming, and effortlessly connected to their surroundings. Expansive openings, cross ventilation, and a seamless interplay of indoor and outdoor spaces create an environment that constantly feels fresh and alive. It’s a space where mornings begin with clarity, evenings unwind with ease, and every moment carries a sense of renewal. AIRA represents not just a home, but the start of a meaningful, balanced lifestyle.",
       highlights: [
         "Customizable interior options",
@@ -297,9 +297,9 @@ export const villaDetails = {
       floors: "G+2",
       parking: "4 Car Parking",
       balconies: "2 Balconies",
-      servant: "Utility Room",
+      servant: "Separate Servant Quarter",
       orientation: "Multiple Orientations Available",
-      ceiling: "10 ft High Ceilings",
+      ceiling: "13 ft High Ceilings",
     },
 
     features: [

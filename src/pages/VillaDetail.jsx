@@ -278,7 +278,7 @@ const VillaDetail = () => {
       <section className="overview-section min-h-[70vh] md:min-h-screen flex items-center py-16 md:py-24 px-5 md:px-12 bg-milk">
         <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-10 md:gap-24">
           <div className="overview-text">
-            <h2 className="text-6xl sm:text-7xl md:text-[15rem] leading-[0.9] font-bold text-dark-brown uppercase mb-4 md:mb-8">
+            <h2 className="text-6xl sm:text-7xl md:text-[15rem] leading-[0.9] font-bold text-dark-brown lowercase mb-4 md:mb-8" style={{ fontFamily: '"Samarkan", serif' }}>
               {villa.overview.title}
             </h2>
           </div>

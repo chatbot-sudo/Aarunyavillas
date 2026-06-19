@@ -7,6 +7,7 @@ import VillaShowcaseSection from "./sections/VillaShowcaseSection";
 import VillaShowcaseMobileSection from "./sections/VillaShowcaseMobileSection";
 import { useGSAP } from "@gsap/react";
 import ProjectHighlightsSection from "./sections/ProjectHighlightsSection";
+import GrandEntrySection from "./sections/GrandEntrySection";
 import AarunyaVisionSection from "./sections/AarunyaVisionSection";
 import LifestyleBenefitsSection from "./sections/LifestyleBenefitsSection";
 import ResidentTestimonialsSection from "./sections/ResidentTestimonialsSection";
@@ -52,6 +53,7 @@ const HomePage = () => {
           <div id="smooth-content">
             <HeroSection />
             <ProjectHighlightsSection />
+            <GrandEntrySection />
             <AarunyaVisionSection />
             <VillaShowcaseSection />
 
@@ -71,6 +73,7 @@ const HomePage = () => {
         <>
           <HeroSection />
           <ProjectHighlightsSection />
+          <GrandEntrySection />
           <AarunyaVisionSection />
           <VillaShowcaseMobileSection />
           <ClubAmenitiesSection />

@@ -2,13 +2,6 @@ import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/all";
 import gsap from "gsap";
 
-const townshipItems = [
-  { title: "A school for growing minds.", icon: "✦" },
-  { title: "Active grounds for sport and play.", icon: "✦" },
-  { title: "A lake that reflects the sky.", icon: "✦" },
-  { title: "Quiet corners for pause and prayer.", icon: "✦" },
-];
-
 const AarunyaVisionSection = () => {
   useGSAP(() => {
     const trigger = ".aarunya-vision-section";
@@ -51,10 +44,10 @@ const AarunyaVisionSection = () => {
     <section className="aarunya-vision-section relative w-full overflow-hidden bg-[radial-gradient(circle_at_top,_#eef6e4,_#dfe9c8)] py-16 sm:py-20 md:py-28 lg:py-32 px-5 sm:px-8 md:px-12 lg:px-16">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 lg:gap-16">
-          <div className="lg:col-span-7">
-            <span className="inline-block text-[10px] sm:text-xs uppercase tracking-[0.35em] text-[#5a8f3a] font-paragraph mb-4 sm:mb-5">
+          <div className="lg:col-span-6">
+            {/* <span className="inline-block text-[10px] sm:text-xs uppercase tracking-[0.35em] text-[#5a8f3a] font-paragraph mb-4 sm:mb-5">
               Our Vision
-            </span>
+            </span> */}
             <div className="overflow-hidden">
               <h2 className="vision-heading text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold leading-[1.1] tracking-tight text-[#2d5016]">
                 A Sanctuary Where Life Rises with Nature
@@ -81,7 +74,15 @@ const AarunyaVisionSection = () => {
             </div>
           </div>
 
-          <div className="vision-township lg:col-span-5 lg:pl-6 lg:border-l lg:border-[#2d5016]/15">
+          <div className="hidden lg:flex lg:col-span-6 items-stretch justify-end">
+            <img
+              src="/images/houselight.png"
+              alt="Aarunya villa illuminated at dusk"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          {/* <div className="vision-township lg:col-span-5 lg:pl-6 lg:border-l lg:border-[#2d5016]/15">
             <span className="inline-block text-[10px] sm:text-xs uppercase tracking-[0.35em] text-[#5a8f3a] font-paragraph mb-4 sm:mb-5">
               Within the Township
             </span>
@@ -106,7 +107,7 @@ const AarunyaVisionSection = () => {
             <p className="mt-8 sm:mt-10 font-paragraph italic text-sm sm:text-base text-[#5a8f3a] border-t border-[#2d5016]/15 pt-5 sm:pt-6">
               Everything essential, thoughtfully placed, never imposed.
             </p>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

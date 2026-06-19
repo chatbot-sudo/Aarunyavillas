@@ -319,9 +319,9 @@ const CentralParkPage = () => {
             </div>
             <div className="hidden md:block w-1/2 h-full relative">
               <img
-                src="https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=1200&h=1200&fit=crop"
+                src="https://images.unsplash.com/photo-1724086436185-fefc79ae8709?w=1200&h=1200&fit=crop"
                 className="w-full h-full object-cover"
-                alt="Arch bridge over water"
+                alt="A stone arch bridge over a river in a park"
               />
               <div className="absolute inset-0 bg-black/20" />
             </div>
