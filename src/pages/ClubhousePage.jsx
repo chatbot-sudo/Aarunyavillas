@@ -82,18 +82,18 @@ const ClubhousePage = () => {
         </div>
 
         <div className="relative z-10 w-full px-4 text-center flex flex-col items-center">
-          <h1 className="hero-title max-w-full mx-auto text-[12vw] leading-[0.9] font-bold text-milk uppercase tracking-tighter mix-blend-overlay whitespace-nowrap break-words text-center">
+          {/* <h1 className="hero-title max-w-full mx-auto text-[12vw] leading-[0.9] font-bold text-milk uppercase tracking-tighter mix-blend-overlay whitespace-nowrap break-words text-center">
             <span className="block">A Life of </span>
             <span className="block">Quiet </span>
             <span className="block">Indulgence</span>
-          </h1>
-          <p className="text-lg md:text-xl text-milk font-light mt-8 opacity-90 leading-relaxed max-w-4xl mx-auto">
+          </h1> */}
+          {/* <p className="text-lg md:text-xl text-milk font-light mt-8 opacity-90 leading-relaxed max-w-4xl mx-auto">
             The Aarunya Club does not announce itself. It unfolds as a graceful extension of your private
             world, held within 50,000 square feet of biophilic design, created exclusively for Aarunya
             residents. Here, indulgence is felt not in grandeur, but in the pause between moments. In the
             stillness of the yoga room at dawn. In the sound of children in the pool. In the quiet pleasure
             of a library that asks nothing of you.
-          </p>
+          </p> */}
         </div>
       </section>
 

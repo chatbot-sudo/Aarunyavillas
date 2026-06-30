@@ -30,6 +30,21 @@ const AarunyaVisionSection = () => {
       scrollTrigger: { trigger, start: "top 70%" },
     });
 
+    // Image reveal: wipe in + gentle zoom-out as it enters view
+    gsap.from(".vision-image-wrap", {
+      clipPath: "inset(0 0 100% 0)",
+      duration: 1.2,
+      ease: "power3.out",
+      scrollTrigger: { trigger: ".vision-image-wrap", start: "top 80%" },
+    });
+
+    gsap.from(".vision-image", {
+      scale: 1.25,
+      duration: 1.4,
+      ease: "power3.out",
+      scrollTrigger: { trigger: ".vision-image-wrap", start: "top 80%" },
+    });
+
     gsap.from(".vision-township-item", {
       y: 24,
       opacity: 0,
@@ -50,35 +65,32 @@ const AarunyaVisionSection = () => {
             </span> */}
             <div className="overflow-hidden">
               <h2 className="vision-heading text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold leading-[1.1] tracking-tight text-[#2d5016]">
-                A Sanctuary Where Life Rises with Nature
+                LIfe Rises at Energy Centric Villa
               </h2>
             </div>
 
             <div className="vision-body mt-6 sm:mt-8 md:mt-10 max-w-xl">
               <p className="font-paragraph text-sm sm:text-base md:text-[1.05rem] leading-[1.75] text-[#3a4a25]">
-                Aarunya Villas is envisioned as a private world of refined
-                living, where space, light, and nature come together in perfect
-                balance. Designed as a biophilic villa community, every home
-                opens into greenery and a seamless connection to the outdoors.
-                At its heart lies the Aarunya Clubhouse, thoughtfully curated
-                as an extension of your home — bringing together wellness,
-                leisure, and meaningful social experiences. The community
-                offers three distinct villa typologies — Aira, Arna, and
-                Aura — each crafted with its character while sharing a common
+                Aarunya Villas is a private world of refined living, where
+                space, light, and nature come together in perfect balance.
+                Designed as a biophilic community, every home opens into
+                greenery with a seamless connection to the outdoors. 
+                The community offers three distinct villa typologies Aira,
+                Arna, and Aura each with its own character yet sharing a
                 philosophy of openness and contemporary elegance. Set within
                 Greenrich Highlands, a 500-acre integrated township in
-                Tukkuguda, Aarunya benefits from expansive landscapes, strong
-                connectivity, and a larger ecosystem designed for growth, all
+                Tukkuguda, Aarunya enjoys expansive landscapes, strong
+                connectivity, and a larger ecosystem built for growth all
                 while retaining the feeling of a world of its own.
               </p>
             </div>
           </div>
 
-          <div className="hidden lg:flex lg:col-span-6 items-stretch justify-end">
+          <div className="vision-image-wrap hidden lg:flex lg:col-span-6 items-stretch justify-end overflow-hidden">
             <img
               src="/images/houselight.png"
               alt="Aarunya villa illuminated at dusk"
-              className="w-full h-full object-cover"
+              className="vision-image w-full h-full object-cover will-change-transform"
             />
           </div>
 

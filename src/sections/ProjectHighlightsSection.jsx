@@ -269,7 +269,7 @@ const ProjectHighlightsSection = () => {
               {lists.map((highlight, index) => (
                 <div
                   key={index}
-                  className="relative flex-1 min-w-[90px] sm:min-w-[110px] md:min-w-[120px] col-center px-3 sm:px-4 md:px-5 lg:px-6"
+                  className="relative flex-none shrink-0 col-center px-3 sm:px-4 md:px-5 lg:px-6"
                 >
                   <div className="text-center">
                     <p className="text-[10px] sm:text-xs md:text-sm lg:text-base font-paragraph">
