@@ -6,10 +6,14 @@ import NavBar from "../components/NavBar";
 import LocationFooterSection from "../sections/LocationFooterSection";
 import { SplitText } from "gsap/all";
 import { Icons } from "../components/Icons";
+import useSeo from "../hooks/useSeo";
+import { SEO } from "../constants/seo";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ClubhousePage = () => {
+  useSeo(SEO.clubhouse);
+
   const containerRef = useRef(null);
 
 
@@ -75,13 +79,17 @@ const ClubhousePage = () => {
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&h=1080&fit=crop"
-            alt="Club Aarunya Hero"
+            alt="Clubhouse At AarunyaVillas – 5BHK Triplex Villas In Tukkuguda"
             className="w-full h-full object-cover opacity-60"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-main-bg"></div>
         </div>
 
         <div className="relative z-10 w-full px-4 text-center flex flex-col items-center">
+          {/* SEO H1 — visually hidden; page hero is an image-led design. */}
+          <h1 className="sr-only">
+            Premium Clubhouse At AarunyaVillas — 5BHK Triplex Villas In Tukkuguda
+          </h1>
           {/* <h1 className="hero-title max-w-full mx-auto text-[12vw] leading-[0.9] font-bold text-milk uppercase tracking-tighter mix-blend-overlay whitespace-nowrap break-words text-center">
             <span className="block">A Life of </span>
             <span className="block">Quiet </span>

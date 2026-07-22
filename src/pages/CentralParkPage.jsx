@@ -6,10 +6,14 @@ import NavBar from "../components/NavBar";
 import LocationFooterSection from "../sections/LocationFooterSection";
 import { SplitText } from "gsap/all";
 import { Icons } from "../components/Icons";
+import useSeo from "../hooks/useSeo";
+import { SEO } from "../constants/seo";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const CentralParkPage = () => {
+  useSeo(SEO.centralPark);
+
   const containerRef = useRef(null);
 
 
@@ -153,16 +157,20 @@ const CentralParkPage = () => {
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&h=1080&fit=crop"
-            alt="Lush biophilic park with winding lagoon"
+            alt="Central Park At AarunyaVillas – Gated Community Villas In Tukkuguda"
             className="w-full h-full object-cover opacity-100"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-main-bg"></div>
         </div>
 
         <div className="relative z-10 w-full px-4 flex flex-col items-center">
-          <h1 className="hero-title text-[12vw] leading-[0.8] font-bold text-milk uppercase tracking-tighter mix-blend-overlay whitespace-nowrap text-center">
-            BIOPHILIC Park
+          {/* SEO H1 — keywords for crawlers; decorative headline stays below. */}
+          <h1 className="sr-only">
+            Central Park — Gated Community 5BHK Triplex Villas In Tukkuguda
           </h1>
+          <div className="hero-title text-[12vw] leading-[0.8] font-bold text-milk uppercase tracking-tighter mix-blend-overlay whitespace-nowrap text-center">
+            BIOPHILIC Park
+          </div>
           <p className="text-lg md:text-xl text-milk font-light mt-8 opacity-90 leading-relaxed max-w-4xl text-center">
             A life Rooted in Nature, spread across 4 acres at the heart of Aarunya Villas.
           </p>

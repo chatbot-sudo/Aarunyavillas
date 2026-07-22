@@ -5,6 +5,8 @@ import { ScrollTrigger, SplitText } from "gsap/all";
 import NavBar from "../components/NavBar";
 import LocationFooterSection from "../sections/LocationFooterSection";
 import { villaSpecifications, utilitiesAndServices } from "../constants/specifications";
+import useSeo from "../hooks/useSeo";
+import { SEO } from "../constants/seo";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -28,6 +30,8 @@ const SpecGroup = ({ group }) => (
 );
 
 const SpecificationsPage = () => {
+  useSeo(SEO.specifications);
+
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -76,10 +80,14 @@ const SpecificationsPage = () => {
           <span className="block text-light-brown text-xs md:text-sm uppercase tracking-[0.4em] font-paragraph mb-4">
             Crafted to Endure
           </span>
+          {/* SEO H1 — keywords for crawlers; visible title stays decorative. */}
+          <h1 className="sr-only">
+            Specifications Of 5BHK Triplex Villas In Tukkuguda
+          </h1>
           <div className="overflow-hidden">
-            <h1 className="specs-title text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-bold uppercase text-white leading-[1.05] tracking-tight whitespace-nowrap">
+            <div className="specs-title text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-bold uppercase text-white leading-[1.05] tracking-tight whitespace-nowrap">
               Specifications
-            </h1>
+            </div>
           </div>
           <p className="mt-6 md:mt-8 max-w-2xl text-white/75 text-base md:text-lg leading-relaxed font-paragraph">
             Every Aarunya villa is built to last — from the structure and finishes
@@ -94,7 +102,7 @@ const SpecificationsPage = () => {
         <div className="max-w-7xl mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
           <img
             src="/images/blue.jpg"
-            alt="Aarunya villa interior reference"
+            alt="Premium Interior – 5BHK Triplex Villas In Tukkuguda – AarunyaVillas"
             className="w-full h-[260px] sm:h-[360px] md:h-[460px] lg:h-[540px] object-cover"
             loading="lazy"
           />

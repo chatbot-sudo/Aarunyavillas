@@ -25,12 +25,16 @@ import InteractiveLightCursor from "./components/InteractiveLightCursor";
 import SplashScreen from "./components/SplashScreen";
 import { useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
+import useSeo from "./hooks/useSeo";
+import { SEO } from "./constants/seo";
 
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 // Home Page Component
 const HomePage = () => {
+  useSeo(SEO.home);
+
   const isDesktop = useMediaQuery({
     query: "(min-width: 1025px)",
   });

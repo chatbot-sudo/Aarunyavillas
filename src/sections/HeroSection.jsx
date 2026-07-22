@@ -80,6 +80,7 @@ const HeroSection = () => {
     <video
       ref={heroVideoRef}
       src="/videos/hero-bg.webm"
+      aria-label="5BHK Triplex Premium Villas In Tukkuguda – AarunyaVillas"
       autoPlay
       muted
       loop
@@ -103,11 +104,14 @@ const HeroSection = () => {
         {/* Black overlay mask */}
         <div className="absolute inset-0 bg-black/50 z-[1]"></div>
         <div className="hero-content opacity-0 relative z-[2]">
+          {/* SEO H1 — keywords for crawlers/screen readers; visible brand
+              headline below stays as the designed decorative element. */}
+          <h1 className="sr-only">5BHK Triplex Premium Villas In Tukkuguda</h1>
           <div className="overflow-hidden w-full flex justify-center">
-            <h1 className={`hero-title ${isTablet ? "!text-white" : ""}`}>
+            <div className={`hero-title ${isTablet ? "!text-white" : ""}`}>
               <span className="block">Halcyon Lifestyle</span>
               <span className="block">Redefined</span>
-            </h1>
+            </div>
           </div>
           {/* <div
             style={{
