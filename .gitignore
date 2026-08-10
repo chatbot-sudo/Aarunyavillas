@@ -9,6 +9,10 @@ build/
 # Vite cache
 .vite/
 
+# Full-resolution image originals — inputs for scripts/convert-*.mjs only.
+# Never served; kept out of git to avoid multi-MB blobs in history.
+assets-src/
+
 # Logs
 logs/
 *.log

@@ -102,7 +102,7 @@ const SpecificationsPage = () => {
         <div className="max-w-7xl mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
           <img
             src="/images/blue.jpg"
-            alt="Premium Interior – 5BHK Triplex Villas In Tukkuguda – AarunyaVillas"
+            alt="Premium Specifications – 5BHK Triplex Villas In Tukkuguda"
             className="w-full h-[260px] sm:h-[360px] md:h-[460px] lg:h-[540px] object-cover"
             loading="lazy"
           />

@@ -106,7 +106,9 @@ const HeroSection = () => {
         <div className="hero-content opacity-0 relative z-[2]">
           {/* SEO H1 — keywords for crawlers/screen readers; visible brand
               headline below stays as the designed decorative element. */}
-          <h1 className="sr-only">5BHK Triplex Premium Villas In Tukkuguda</h1>
+          <h1 className="sr-only">
+            5BHK Triplex Premium Villas In Tukkuguda | Aarunya Villas
+          </h1>
           <div className="overflow-hidden w-full flex justify-center">
             <div className={`hero-title ${isTablet ? "!text-white" : ""}`}>
               <span className="block">Halcyon Lifestyle</span>

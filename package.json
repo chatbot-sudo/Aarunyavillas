@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "convert:floor-plans": "node scripts/convert-floor-plans.mjs"
+    "convert:floor-plans": "node scripts/convert-floor-plans.mjs",
+    "convert:grand-entry": "node scripts/convert-grand-entry.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

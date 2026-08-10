@@ -79,7 +79,7 @@ const ClubAmenitiesSection = () => {
       <div className="absolute inset-0 w-full h-full z-0">
         <img
           src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&h=1080&fit=crop"
-          alt="Club Aarunya Background"
+          alt="Clubhouse At AarunyaVillas – 5BHK Triplex Villas In Tukkuguda"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/60" />
@@ -101,7 +101,11 @@ const ClubAmenitiesSection = () => {
             >
               <img
                 src={item.image}
-                alt={item.title}
+                alt={
+                  item.title === "Swimming Pool"
+                    ? "Swimming Pool At AarunyaVillas Gated Community Tukkuguda"
+                    : `${item.title} – Clubhouse Amenities – Gated Community Villas In Tukkuguda`
+                }
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-black/70 group-hover:bg-black/75 transition-colors duration-300" />

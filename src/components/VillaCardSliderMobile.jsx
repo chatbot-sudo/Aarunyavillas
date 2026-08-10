@@ -49,7 +49,7 @@ const VillaCardSliderMobile = () => {
           >
             <img
               src={`/images/${villa.color}.jpg`}
-              alt={villa.name}
+              alt={`Villa ${villa.name} – 5BHK Triplex Villas For Sale In Tukkuguda – AarunyaVillas`}
               className="w-full h-full object-cover transition-transform duration-300 group-active:scale-110"
             />
 
@@ -59,9 +59,9 @@ const VillaCardSliderMobile = () => {
             </div>
 
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-              <h1 className="text-white text-3xl font-bold mb-2">
+              <h3 className="text-white text-3xl font-bold mb-2">
                 {villa.name}
-              </h1>
+              </h3>
               <p className="text-white text-lg opacity-90">
                 {villa.sqft}
               </p>

@@ -216,7 +216,11 @@ const VillaDetail = () => {
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="bg-white/10 backdrop-blur-md p-2 rounded-lg border border-white/10 hover:bg-white/20 transition-all duration-300"
           >
-            <img src="/aarunya.svg" alt="Logo" className="w-16 md:w-20 opacity-100" />
+            <img
+              src="/aarunya.svg"
+              alt="AarunyaVillas – 5BHK Triplex Premium Villas In Tukkuguda"
+              className="w-16 md:w-20 opacity-100"
+            />
           </button>
 
           {isMenuOpen && (
@@ -258,7 +262,7 @@ const VillaDetail = () => {
         <div className="hero-bg absolute inset-0 w-full h-[120%] -top-[10%]">
           <img 
             src={villa.hero.image} 
-            alt={villa.name}
+            alt={`Villa ${villa.name} – Luxury 5BHK Triplex Villa Exterior In Tukkuguda – AarunyaVillas`}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/20" />
@@ -487,7 +491,7 @@ const VillaDetail = () => {
                       <FloorPlanImage
                         key={`${activeFloorIndex}-${activeImageIndex}`}
                         src={currentImage.image}
-                        alt={`${currentPlan.variant ? currentPlan.variant + ' - ' : ''}${currentImage.label || currentPlan.floor}`}
+                        alt={`${currentPlan.variant ? currentPlan.variant + ' - ' : ''}${currentImage.label || currentPlan.floor} – 5BHK Triplex Villa Floor Plan In Tukkuguda – AarunyaVillas`}
                         className="w-full h-full object-contain animate-fade-in"
                         sizes="(max-width: 1024px) 90vw, 60vw"
                       />
@@ -537,7 +541,7 @@ const VillaDetail = () => {
                       <FloorPlanImage
                         variant="thumb"
                         src={img.image}
-                        alt={img.label}
+                        alt={`${img.label} – 5BHK Triplex Villa Floor Plan In Tukkuguda – AarunyaVillas`}
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                       />
                       <div className={`absolute inset-0 flex flex-col items-center justify-center gap-1 transition-colors duration-300 ${
@@ -640,7 +644,7 @@ const VillaDetail = () => {
                   <FloorPlanImage
                     key={activeImageIndex}
                     src={currentImage.image}
-                    alt={currentImage.label || currentPlan.floor}
+                    alt={`${currentImage.label || currentPlan.floor} – 5BHK Triplex Villa Floor Plan In Tukkuguda – AarunyaVillas`}
                     className="max-w-full max-h-full object-contain drop-shadow-2xl animate-fade-in"
                     sizes="100vw"
                   />
@@ -670,7 +674,7 @@ const VillaDetail = () => {
                     <FloorPlanImage
                       variant="thumb"
                       src={img.image}
-                      alt={img.label}
+                      alt={`${img.label} – 5BHK Triplex Villa Floor Plan In Tukkuguda – AarunyaVillas`}
                       className="absolute inset-0 w-full h-full object-cover"
                     />
                     <div className={`absolute inset-0 flex flex-col items-center justify-center gap-1 transition-colors duration-300 ${

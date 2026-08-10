@@ -72,7 +72,7 @@ const SplashScreen = ({ onDone }) => {
         />
         <img
           src="/splash/villa-hero-1280.webp"
-          alt=""
+          alt="5BHK Triplex Premium Villas In Tukkuguda – AarunyaVillas"
           className="splash-photo absolute inset-0 w-full h-full object-cover"
           draggable={false}
         />
@@ -102,7 +102,7 @@ const SplashScreen = ({ onDone }) => {
       <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
         <img
           src="/aarunya.svg"
-          alt="Aarunya"
+          alt="AarunyaVillas – 5BHK Triplex Premium Villas In Tukkuguda"
           className="splash-logo w-44 sm:w-56 md:w-64 lg:w-72 select-none"
           style={{ filter: "brightness(0) invert(1)" }}
           draggable={false}

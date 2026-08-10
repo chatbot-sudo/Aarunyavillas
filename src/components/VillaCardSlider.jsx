@@ -143,14 +143,14 @@ const VillaCardSlider = () => {
 
               <img
                 src={`/images/${villa.color}.jpg`}
-                alt={villa.name}
+                alt={`Villa ${villa.name} – 5BHK Triplex Villas For Sale In Tukkuguda – AarunyaVillas`}
                 className="drinks transition-transform duration-300 group-hover:scale-110"
               />
 
               <div className="absolute md:bottom-10 md:left-10 bottom-5 left-5 z-20 md:max-w-[80%]">
-                <h1 className="text-milk text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold uppercase tracking-tight transition-transform duration-300 group-hover:scale-105">
+                <h3 className="text-milk text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold uppercase tracking-tight transition-transform duration-300 group-hover:scale-105">
                   {villa.name}
-                </h1>
+                </h3>
                 <p className="text-white/80 font-paragraph text-xs sm:text-sm md:text-sm lg:text-base mt-1 md:mt-2 leading-snug">
                   {villa.description}
                 </p>

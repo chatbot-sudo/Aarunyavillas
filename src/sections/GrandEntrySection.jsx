@@ -2,11 +2,25 @@ const GrandEntrySection = () => {
   return (
     <section className="grand-entry-section relative w-full overflow-hidden">
       <div className="relative w-full h-[60vh] sm:h-[70vh] md:h-[85vh] lg:h-screen">
-        <img
-          src="/images/grandentry.jpg"
-          alt="The grand entrance to Aarunya Villas"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            srcSet="/images/grand-entry/grand-entry-768.avif 768w, /images/grand-entry/grand-entry-1280.avif 1280w, /images/grand-entry/grand-entry-1920.avif 1920w, /images/grand-entry/grand-entry-2560.avif 2560w"
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcSet="/images/grand-entry/grand-entry-768.webp 768w, /images/grand-entry/grand-entry-1280.webp 1280w, /images/grand-entry/grand-entry-1920.webp 1920w, /images/grand-entry/grand-entry-2560.webp 2560w"
+            sizes="100vw"
+          />
+          <img
+            src="/images/grand-entry/grand-entry-1920.webp"
+            alt="Grand Entry At AarunyaVillas – Gated Community Villas In Tukkuguda"
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
 
         {/* Gradient overlay for legible text */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/30" />

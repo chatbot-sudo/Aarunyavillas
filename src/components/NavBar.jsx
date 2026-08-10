@@ -114,7 +114,7 @@ const NavBar = () => {
       <div className="fixed top-4 sm:top-6 left-4 sm:left-6 z-50 bg-milk/80 backdrop-blur-md shadow-sm rounded-md p-2 sm:p-2.5">
         <img
           src="/aarunya.svg"
-          alt="Aarunya Villas - Greenrich Highlands"
+          alt="AarunyaVillas – 5BHK Triplex Premium Villas In Tukkuguda"
           className="w-16 sm:w-18 md:w-20 lg:w-24 h-auto cursor-pointer"
           onClick={() => handleNavigation({ path: "/" })}
         />

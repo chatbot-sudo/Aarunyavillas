@@ -5,7 +5,7 @@ export const SEO = {
     title: "5BHK Triplex Premium Villas In Tukkuguda | AarunyaVillas",
     description:
       "Discover 5BHK Triplex premium villas in Tukkuguda at AarunyaVillas, Greenrich Highlands. Sun-drenched homes with world-class amenities in a gated community. Book a site visit today.",
-    h1: "5BHK Triplex Premium Villas In Tukkuguda",
+    h1: "5BHK Triplex Premium Villas In Tukkuguda | Aarunya Villas",
   },
   clubhouse: {
     title: "Clubhouse Amenities | 5BHK Triplex Villas In Tukkuguda | AarunyaVillas",

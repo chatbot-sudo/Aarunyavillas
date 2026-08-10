@@ -318,7 +318,7 @@ function VillaModal({ villaId, isOpen, onClose }) {
         <div className="w-full md:w-1/2 h-64 md:h-auto bg-gray-100 flex-shrink-0">
           <img
             src={villa.hero.image}
-            alt={villa.name}
+            alt={`Villa ${villa.name} – 5BHK Triplex Villas For Sale In Tukkuguda – AarunyaVillas`}
             className="w-full h-full object-cover"
             onError={(e) => {
               e.target.src = '/images/placeholder.jpg';

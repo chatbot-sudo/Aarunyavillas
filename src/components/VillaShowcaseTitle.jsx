@@ -4,10 +4,10 @@ import { SplitText } from "gsap/all";
 
 const VillaShowcaseTitle = () => {
   useGSAP(() => {
-    const firstTextSplit = SplitText.create(".first-text-split h1", {
+    const firstTextSplit = SplitText.create(".first-text-split h2", {
       type: "chars",
     });
-    const secondTextSplit = SplitText.create(".second-text-split h1", {
+    const secondTextSplit = SplitText.create(".second-text-split h2", {
       type: "chars",
     });
 
@@ -44,7 +44,7 @@ const VillaShowcaseTitle = () => {
   return (
     <div className="general-title col-center h-full gap-6 sm:gap-10 md:gap-14 xl:gap-20 2xl:gap-28 justify-center px-4 sm:px-6 md:px-8">
       <div className="overflow-hidden py-2 sm:py-3 2xl:py-0 first-text-split flex justify-center">
-        <h1 className="text-center whitespace-nowrap">NATURE</h1>
+        <h2 className="text-center whitespace-nowrap">NATURE</h2>
       </div>
 
       <div
@@ -59,7 +59,7 @@ const VillaShowcaseTitle = () => {
       </div>
 
       <div className="overflow-hidden py-2 sm:py-3  second-text-split flex justify-center">
-        <h1 className="text-center whitespace-nowrap mt-12">VILLAS</h1>
+        <h2 className="text-center whitespace-nowrap mt-12">VILLAS</h2>
       </div>
     </div>
   );

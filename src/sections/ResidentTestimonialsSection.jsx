@@ -22,9 +22,9 @@ const ResidentTestimonialsSection = () => {
         {/* Header */}
         <div className="flex flex-col items-center justify-center text-center mb-16">
           <h2 className="text-dark-brown text-lg font-bold uppercase tracking-widest mb-2">Testimonials</h2>
-          <h1 className="text-4xl md:text-6xl font-bold text-dark-brown uppercase leading-tight">
+          <h2 className="text-4xl md:text-6xl font-bold text-dark-brown uppercase leading-tight">
             What Our <span className="text-light-brown">Residents</span> Say
-          </h1>
+          </h2>
         </div>
 
         {/* Carousel Container */}

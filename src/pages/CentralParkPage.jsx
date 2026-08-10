@@ -278,7 +278,7 @@ const CentralParkPage = () => {
               <img
                 src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=1200&h=1200&fit=crop"
                 className="w-full h-full object-cover"
-                alt="Lagoon-style water amenity"
+                alt="Lagoon At Central Park – Gated Community Villas In Tukkuguda"
               />
               <div className="absolute inset-0 bg-black/20" />
             </div>
@@ -303,7 +303,7 @@ const CentralParkPage = () => {
               <img
                 src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&h=1200&fit=crop"
                 className="w-full h-full object-cover"
-                alt="Sun deck at an Indian-style resort poolside"
+                alt="Sun Deck In Central Park – Villas In Tukkuguda"
               />
               <div className="absolute inset-0 bg-black/20" />
             </div>
@@ -329,7 +329,7 @@ const CentralParkPage = () => {
               <img
                 src="https://images.unsplash.com/photo-1724086436185-fefc79ae8709?w=1200&h=1200&fit=crop"
                 className="w-full h-full object-cover"
-                alt="A stone arch bridge over a river in a park"
+                alt="Arch Bridge In Central Park – Villas In Tukkuguda"
               />
               <div className="absolute inset-0 bg-black/20" />
             </div>

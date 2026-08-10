@@ -277,7 +277,7 @@ const ClubhousePage = () => {
               <img
                 src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&h=1200&fit=crop"
                 className="w-full h-full object-cover"
-                alt="Gym"
+                alt="Clubhouse Amenities – Gated Community Villas In Tukkuguda"
               />
               <div className="absolute inset-0 bg-black/20" />
             </div>
@@ -302,7 +302,7 @@ const ClubhousePage = () => {
               <img
                 src="https://images.unsplash.com/photo-1588286840104-8957b019727f?w=1200&h=1200&fit=crop"
                 className="w-full h-full object-cover"
-                alt="Yoga"
+                alt="Yoga & Meditation At Clubhouse – Gated Community Villas In Tukkuguda"
               />
               <div className="absolute inset-0 bg-black/20" />
             </div>
@@ -327,7 +327,7 @@ const ClubhousePage = () => {
               <img
                 src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=1200&h=1200&fit=crop"
                 className="w-full h-full object-cover"
-                alt="Kids Area"
+                alt="Kids Play Area At Clubhouse – Gated Community Villas In Tukkuguda"
               />
               <div className="absolute inset-0 bg-black/20" />
             </div>

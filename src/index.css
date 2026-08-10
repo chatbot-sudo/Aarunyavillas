@@ -241,11 +241,11 @@ body::-webkit-scrollbar {
       @apply rotate-[-3deg] translate-y-0 sm:translate-y-5 border-4 sm:border-[.5vw] border-milk absolute z-50 whitespace-nowrap;
     }
 
-    .first-text-split h1 {
+    .first-text-split h2 {
       @apply text-center text-dark-brown px-4;
     }
 
-    .second-text-split h1 {
+    .second-text-split h2 {
       @apply text-center px-4;
     }
 
@@ -267,7 +267,7 @@ body::-webkit-scrollbar {
           @apply absolute md:top-0 md:bottom-auto bottom-10 w-full;
         }
 
-        h1 {
+        h3 {
           @apply text-milk text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold uppercase tracking-tight;
         }
       }
@@ -357,7 +357,7 @@ body::-webkit-scrollbar {
       }
     }
 
-    h1 {
+    h2 {
       @apply uppercase text-[16.5vw] leading-[1.05] tracking-tight ml-[2vw] font-bold;
     }
   }

@@ -176,9 +176,9 @@ const ProjectHighlightsSection = () => {
           <div className="relative z-10 w-full mb-8">
             <div className="relative flex flex-col justify-center items-center gap-2">
               <div className="overflow-hidden">
-                <h1 className="highlights-title text-3xl font-bold text-center !text-[#513022] drop-shadow-[0_2px_8px_rgba(255,255,255,0.35)]">
+                <h2 className="highlights-title text-3xl font-bold text-center !text-[#513022] drop-shadow-[0_2px_8px_rgba(255,255,255,0.35)]">
                   Dawn-Lit
-                </h1>
+                </h2>
               </div>
               <div
                 style={{ clipPath: "polygon(100% 0, 0 0, 0 100%, 100% 100%)" }}
@@ -194,12 +194,16 @@ const ProjectHighlightsSection = () => {
           </div>
           <img
             src="/images/page2pic.png"
-            alt="Premium amenities overview"
+            alt="Luxury 5BHK Triplex Villa Exterior In Tukkuguda – AarunyaVillas"
             className="w-full h-auto object-contain"
           />
         </div>
       ) : (
-        <img src="/images/big-img.png" alt="" className="big-img" />
+        <img
+          src="/images/big-img.png"
+          alt="Luxury 5BHK Triplex Villa Exterior In Tukkuguda"
+          className="big-img"
+        />
       )}
 
       <div
@@ -213,9 +217,9 @@ const ProjectHighlightsSection = () => {
           <div className="relative inline-block w-full md:w-auto md:translate-y-20 translate-y-0">
             <div className="general-title relative flex flex-col justify-center items-center sm:items-start gap-6 sm:gap-10 md:gap-12 lg:gap-16 xl:gap-20">
               <div className="overflow-hidden place-self-center sm:place-self-start">
-                <h1 className="highlights-title text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-[8.5rem] text-center sm:text-left">
+                <h2 className="highlights-title text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-[8.5rem] text-center sm:text-left">
                   Dawn-Lit
-                </h1>
+                </h2>
               </div>
               <div
                 style={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
