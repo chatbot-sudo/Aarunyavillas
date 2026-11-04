@@ -21,8 +21,13 @@ import CentralParkSection from "./sections/CentralParkSection";
 import SiteScanPage from "./pages/SiteScanPage";
 import SpecificationsPage from "./pages/SpecificationsPage";
 import SpecificationsTeaserSection from "./sections/SpecificationsTeaserSection";
+import ThankYouPage from "./pages/ThankYouPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import InteractiveLightCursor from "./components/InteractiveLightCursor";
 import SplashScreen from "./components/SplashScreen";
+import OnloadPopupForm from "./components/OnloadPopupForm";
+import EnquireNowModal from "./components/EnquireNowModal";
+import { EnquiryProvider } from "./context/EnquiryContext";
 import { useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import useSeo from "./hooks/useSeo";
@@ -100,19 +105,25 @@ const App = () => {
   const [splashDone, setSplashDone] = useState(false);
 
   return (
-    <Router>
-      {!splashDone && <SplashScreen onDone={() => setSplashDone(true)} />}
-      <InteractiveLightCursor />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/villa/:villaId" element={<VillaDetail />} />
-        <Route path="/clubhouse" element={<ClubhousePage />} />
-        <Route path="/central-park" element={<CentralParkPage />} />
-        <Route path="/site-scan" element={<SiteScanPage />} />
-        <Route path="/specifications" element={<SpecificationsPage />} />
-      </Routes>
-      <Analytics />
-    </Router>
+    <EnquiryProvider>
+      <Router>
+        {!splashDone && <SplashScreen onDone={() => setSplashDone(true)} />}
+        <InteractiveLightCursor />
+        <OnloadPopupForm splashDone={splashDone} />
+        <EnquireNowModal />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/villa/:villaId" element={<VillaDetail />} />
+          <Route path="/clubhouse" element={<ClubhousePage />} />
+          <Route path="/central-park" element={<CentralParkPage />} />
+          <Route path="/site-scan" element={<SiteScanPage />} />
+          <Route path="/specifications" element={<SpecificationsPage />} />
+          <Route path="/thank-you" element={<ThankYouPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        </Routes>
+        <Analytics />
+      </Router>
+    </EnquiryProvider>
   );
 };
 

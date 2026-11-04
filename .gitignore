@@ -39,3 +39,8 @@ pnpm-debug.log*
 
 # Vercel
 .vercel
+
+# Environment variables
+.env
+.env.*
+!.env.example

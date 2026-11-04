@@ -1,15 +1,16 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useEnquiry } from "../context/EnquiryContext";
+import ProjectAccessModal from "./ProjectAccessModal";
 
 const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [expandedMenus, setExpandedMenus] = useState({});
   const [isPhoneVerified, setIsPhoneVerified] = useState(false);
   const [showPhonePopup, setShowPhonePopup] = useState(false);
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [phoneError, setPhoneError] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
+  const { openEnquireModal } = useEnquiry();
 
   // Check localStorage on mount
   useEffect(() => {
@@ -68,22 +69,6 @@ const NavBar = () => {
     }
   };
 
-  const handlePhoneSubmit = (e) => {
-    e.preventDefault();
-    if (phoneNumber.length < 10) {
-      setPhoneError("Please enter a valid phone number");
-      return;
-    }
-    
-    // Store verification in localStorage
-    localStorage.setItem("phoneVerified", "true");
-    localStorage.setItem("userPhone", phoneNumber);
-    
-    setIsPhoneVerified(true);
-    setShowPhonePopup(false);
-    toggleSubmenu("plans");
-  };
-
   const handleNavigation = (item) => {
     if (item.path === "/") {
       if (location.pathname !== "/") {
@@ -95,7 +80,6 @@ const NavBar = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     } else if (item.path) {
-      // Add floorIndex as query parameter if it exists
       const path =
         item.floorIndex !== undefined
           ? `${item.path}?floorIndex=${item.floorIndex}`
@@ -111,7 +95,7 @@ const NavBar = () => {
   return (
     <>
       {/* Logo Container */}
-      <div className="fixed top-4 sm:top-6 left-4 sm:left-6 z-50 bg-milk/80 backdrop-blur-md shadow-sm rounded-md p-2 sm:p-2.5">
+      <div className="fixed top-4 sm:top-6 left-4 sm:left-6 z-50 bg-milk/80 backdrop-blur-md shadow-sm rounded-md p-2 sm:p-2.5 transition-transform hover:scale-105">
         <img
           src="/aarunya.svg"
           alt="AarunyaVillas – 5BHK Triplex Premium Villas In Tukkuguda"
@@ -120,35 +104,48 @@ const NavBar = () => {
         />
       </div>
 
-      {/* Hamburger Menu Button Container */}
-      <button
-        onClick={() => {
-          setIsMenuOpen(!isMenuOpen);
-          if (isMenuOpen) setExpandedMenus({});
-        }}
-        className="fixed top-4 sm:top-6 right-4 sm:right-6 z-50 bg-milk/80 backdrop-blur-md shadow-sm rounded-md p-2 sm:p-2.5 w-12 h-12 sm:w-14 sm:h-14 flex flex-col gap-1.5 justify-center items-center cursor-pointer group"
-        aria-label="Toggle menu"
-      >
-        <span
-          className={`block h-0.5 w-6 bg-gray-800 transition-all duration-300 ${
-            isMenuOpen ? "rotate-45 translate-y-2" : ""
-          }`}
-        ></span>
-        <span
-          className={`block h-0.5 w-6 bg-gray-800 transition-all duration-300 ${
-            isMenuOpen ? "opacity-0" : ""
-          }`}
-        ></span>
-        <span
-          className={`block h-0.5 w-6 bg-gray-800 transition-all duration-300 ${
-            isMenuOpen ? "-rotate-45 -translate-y-2" : ""
-          }`}
-        ></span>
-      </button>
+      {/* Header Actions: Enquire Now Button + Hamburger Menu Button */}
+      <div className="fixed top-4 sm:top-6 right-4 sm:right-6 z-50 flex items-center gap-2 sm:gap-3">
+        {/* Enquire Now Button (Top Navigation) */}
+        <button
+          onClick={openEnquireModal}
+          className="bg-gradient-to-r from-[#8fbc5f] to-[#5a8f3a] hover:from-[#9dcc6d] hover:to-[#68a044] text-[#1b2e1b] font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-md sm:rounded-lg shadow-md hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 uppercase tracking-wider flex items-center gap-1.5 cursor-pointer border border-[#e8f5e8]/40"
+          aria-label="Enquire Now"
+        >
+          <span>Enquire Now</span>
+          <span className="hidden sm:inline font-bold">→</span>
+        </button>
+
+        {/* Hamburger Menu Button */}
+        <button
+          onClick={() => {
+            setIsMenuOpen(!isMenuOpen);
+            if (isMenuOpen) setExpandedMenus({});
+          }}
+          className="bg-milk/80 backdrop-blur-md shadow-sm rounded-md p-2 sm:p-2.5 w-10 h-10 sm:w-12 sm:h-12 flex flex-col gap-1.5 justify-center items-center cursor-pointer group"
+          aria-label="Toggle menu"
+        >
+          <span
+            className={`block h-0.5 w-5 sm:w-6 bg-gray-800 transition-all duration-300 ${
+              isMenuOpen ? "rotate-45 translate-y-2" : ""
+            }`}
+          ></span>
+          <span
+            className={`block h-0.5 w-5 sm:w-6 bg-gray-800 transition-all duration-300 ${
+              isMenuOpen ? "opacity-0" : ""
+            }`}
+          ></span>
+          <span
+            className={`block h-0.5 w-5 sm:w-6 bg-gray-800 transition-all duration-300 ${
+              isMenuOpen ? "-rotate-45 -translate-y-2" : ""
+            }`}
+          ></span>
+        </button>
+      </div>
 
       {/* Side Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-80 sm:w-96 bg-gradient-to-b from-teal-700 to-teal-900 shadow-2xl z-[60] transition-transform duration-500 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-80 sm:w-96 bg-gradient-to-b from-teal-800 to-teal-950 shadow-2xl z-[60] transition-transform duration-500 ease-in-out ${
           isMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -165,7 +162,7 @@ const NavBar = () => {
         </button>
 
         {/* Menu Items */}
-        <nav className="flex flex-col pt-24 px-8 pb-8 overflow-y-auto max-h-[calc(100vh-200px)]">
+        <nav className="flex flex-col pt-24 px-8 pb-8 overflow-y-auto max-h-[calc(100vh-140px)]">
           {menuItems.map((item, index) => (
             <div key={item.id}>
               <button
@@ -228,24 +225,6 @@ const NavBar = () => {
                                   </span>
                                 )}
                               </button>
-
-                              {/* Level 3 Submenu */}
-                              {subSubItem.hasSubmenu &&
-                                expandedMenus[subSubItem.id] && (
-                                  <div className="pl-4 border-l-2 border-teal-400/30 ml-2">
-                                    {subSubItem.submenu.map((deepItem) => (
-                                      <button
-                                        key={deepItem.id}
-                                        onClick={() =>
-                                          handleNavigation(deepItem)
-                                        }
-                                        className="w-full text-left text-white/80 text-base font-light py-2 border-b border-teal-600/5 hover:bg-teal-600/10 hover:pl-2 transition-all duration-300"
-                                      >
-                                        {deepItem.label}
-                                      </button>
-                                    ))}
-                                  </div>
-                                )}
                             </div>
                           ))}
                         </div>
@@ -256,12 +235,27 @@ const NavBar = () => {
               )}
             </div>
           ))}
+
+          {/* Enquire Now CTA Inside Menu */}
+          <div className="mt-8 pt-4">
+            <button
+              onClick={() => {
+                setIsMenuOpen(false);
+                setExpandedMenus({});
+                openEnquireModal();
+              }}
+              className="w-full text-center py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#8fbc5f] to-[#5a8f3a] hover:from-[#9dcc6d] hover:to-[#68a044] text-[#1b2e1b] font-bold text-base uppercase tracking-wider shadow-lg hover:shadow-xl transition-all duration-300 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Enquire Now</span>
+              <span className="text-lg">→</span>
+            </button>
+          </div>
         </nav>
 
         {/* Bottom Info */}
-        <div className="absolute bottom-8 left-8 right-8 text-white/70 text-sm space-y-2">
+        <div className="absolute bottom-6 left-8 right-8 text-white/70 text-sm space-y-1">
           <p className="font-light">© 2025 Aarunya Villas</p>
-          <p className="text-xs">Greenrich Highlands</p>
+          <p className="text-xs">Greenrich Highlands, Tukkuguda</p>
         </div>
       </div>
 
@@ -276,58 +270,17 @@ const NavBar = () => {
         />
       )}
 
-      {/* Phone Verification Popup */}
-      {showPhonePopup && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center px-4">
-          <div
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
-            onClick={() => setShowPhonePopup(false)}
-          />
-          <div className="relative bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl animate-fade-in-up">
-            <button
-              onClick={() => setShowPhonePopup(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
-            >
-              ✕
-            </button>
-
-            <div className="text-center mb-6">
-              <h3 className="text-2xl font-bold text-dark-brown mb-2">
-                Exclusive Access
-              </h3>
-              <p className="text-gray-600">
-                Please enter your phone number to view our premium floor plans.
-              </p>
-            </div>
-
-            <form onSubmit={handlePhoneSubmit} className="space-y-4">
-              <div>
-                <input
-                  type="tel"
-                  value={phoneNumber}
-                  onChange={(e) => {
-                    setPhoneNumber(e.target.value.replace(/\D/g, ""));
-                    setPhoneError("");
-                  }}
-                  placeholder="Enter Phone Number"
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none transition-all text-lg"
-                  maxLength={10}
-                />
-                {phoneError && (
-                  <p className="text-red-500 text-sm mt-1">{phoneError}</p>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-teal-700 text-white font-bold py-3 rounded-lg hover:bg-teal-800 transition-colors shadow-lg"
-              >
-                View Plans
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
+      {/* Project Access Modal (Updated to Name, Phone, and Email fields) */}
+      <ProjectAccessModal
+        isOpen={showPhonePopup}
+        onClose={() => setShowPhonePopup(false)}
+        onSuccess={() => {
+          setIsPhoneVerified(true);
+          toggleSubmenu("plans");
+        }}
+        title="Exclusive Access"
+        subtitle="Please enter your name, phone number, and email to view our premium floor plans."
+      />
 
       <style>{`
         @keyframes slideIn {
@@ -339,19 +292,6 @@ const NavBar = () => {
             opacity: 1;
             transform: translateX(0);
           }
-        }
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-fade-in-up {
-          animation: fadeInUp 0.3s ease-out forwards;
         }
       `}</style>
     </>

@@ -7,7 +7,7 @@ const VillaCardSliderMobile = () => {
   const navigate = useNavigate();
   const [isPhoneVerified, setIsPhoneVerified] = useState(false);
   const [showPhonePopup, setShowPhonePopup] = useState(false);
-  const [pendingVillaId, setPendingVillaId] = useState(null);
+  const [pendingVilla, setPendingVilla] = useState(null);
 
   // Check localStorage on mount
   useEffect(() => {
@@ -21,7 +21,7 @@ const VillaCardSliderMobile = () => {
     const villaId = villa.id;
 
     if (!isPhoneVerified) {
-      setPendingVillaId(villaId);
+      setPendingVilla(villa);
       setShowPhonePopup(true);
       return;
     }
@@ -35,7 +35,7 @@ const VillaCardSliderMobile = () => {
 
   const handlePhoneSuccess = () => {
     setIsPhoneVerified(true);
-    setPendingVillaId(null);
+    setPendingVilla(null);
   };
 
   return (
@@ -70,16 +70,19 @@ const VillaCardSliderMobile = () => {
         ))}
       </div>
 
-      {/* Phone Verification Popup - Reusable Component */}
+      {/* Project Access Popup with Name, Phone, and Email */}
       <PhoneVerificationPopup
         isOpen={showPhonePopup}
-        onClose={() => setShowPhonePopup(false)}
+        onClose={() => {
+          setShowPhonePopup(false);
+          setPendingVilla(null);
+        }}
         onSuccess={handlePhoneSuccess}
-        pendingVillaId={pendingVillaId}
+        pendingVillaId={pendingVilla?.id}
+        villaName={pendingVilla?.name}
       />
     </>
   );
 };
 
 export default VillaCardSliderMobile;
-

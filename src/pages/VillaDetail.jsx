@@ -8,12 +8,14 @@ import { useGSAP } from "@gsap/react";
 import { useMediaQuery } from "react-responsive";
 import LocationFooterSection from "../sections/LocationFooterSection";
 import FloorPlanImage from "../components/FloorPlanImage";
+import { useEnquiry } from "../context/EnquiryContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const VillaDetail = () => {
   const { villaId } = useParams();
   const navigate = useNavigate();
+  const { openEnquireModal } = useEnquiry();
   const villa = getVillaById(villaId);
   const containerRef = useRef(null);
   const featuresTrackRef = useRef(null);
@@ -211,17 +213,25 @@ const VillaDetail = () => {
           BACK
         </button>
         
-        <div className="relative pointer-events-auto">
-          <button 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="bg-white/10 backdrop-blur-md p-2 rounded-lg border border-white/10 hover:bg-white/20 transition-all duration-300"
+        <div className="flex items-center gap-3 pointer-events-auto">
+          <button
+            onClick={openEnquireModal}
+            className="bg-gradient-to-r from-light-brown to-mid-brown hover:from-[#9dcc6d] hover:to-[#68a044] text-dark-brown font-bold text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 uppercase tracking-wider cursor-pointer border border-white/30"
           >
-            <img
-              src="/aarunya.svg"
-              alt="AarunyaVillas – 5BHK Triplex Premium Villas In Tukkuguda"
-              className="w-16 md:w-20 opacity-100"
-            />
+            Enquire Now
           </button>
+
+          <div className="relative">
+            <button 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="bg-white/10 backdrop-blur-md p-2 rounded-lg border border-white/10 hover:bg-white/20 transition-all duration-300"
+            >
+              <img
+                src="/aarunya.svg"
+                alt="AarunyaVillas – 5BHK Triplex Premium Villas In Tukkuguda"
+                className="w-16 md:w-20 opacity-100"
+              />
+            </button>
 
           {isMenuOpen && (
             <div className="absolute top-full right-0 mt-2 w-56 bg-dark-brown/95 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden shadow-2xl animate-fade-in flex flex-col">
@@ -254,6 +264,7 @@ const VillaDetail = () => {
               onClick={() => setIsMenuOpen(false)}
             />
           )}
+          </div>
         </div>
       </nav>
 

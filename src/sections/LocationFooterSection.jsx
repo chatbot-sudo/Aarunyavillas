@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const LocationFooterSection = () => {
   return (
     <section id="footer" className="footer-section">
@@ -66,7 +68,7 @@ const LocationFooterSection = () => {
             Reserved
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 md:gap-7">
-            <a href="#" className="hover:underline hover:text-white transition-colors cursor-pointer">Privacy Policy</a>
+            <Link to="/privacy-policy" className="hover:underline hover:text-white transition-colors cursor-pointer">Privacy Policy</Link>
             <a href="#" className="hover:underline hover:text-white transition-colors cursor-pointer">Terms & Conditions</a>
           </div>
         </div>
