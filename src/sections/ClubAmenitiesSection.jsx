@@ -53,7 +53,7 @@ const ClubAmenitiesSection = () => {
 
   const amenities = [
     { title: "Gym", line1: "A well-equipped space to support your fitness goals daily.", line2: "Where discipline meets a thoughtfully designed environment.", image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=600&fit=crop" },
-    { title: "Swimming Pool", line1: "A serene escape that blends leisure with luxury.", line2: "Whether for a refreshing dip or quiet relaxation.", image: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=800&h=600&fit=crop" },
+    { title: "Swimming Pool", line1: "A serene escape that blends leisure with luxury.", line2: "Whether for a refreshing dip or quiet relaxation.", image: "/images/renders/club-pool.webp" },
     { title: "Banquet Hall", line1: "A refined setting designed to host life's grand celebrations.", line2: "Spacious, elegant, and crafted for memorable gatherings.", image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&h=600&fit=crop" },
     { title: "Convenience Store", line1: "Everyday essentials, just a few steps away.", line2: "Effortless living with everything within easy reach.", image: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800&h=600&fit=crop" },
     { title: "Creche", line1: "A safe, nurturing space for your little ones to grow and learn.", line2: "Designed with care so that you can have complete peace of mind." },
@@ -78,7 +78,7 @@ const ClubAmenitiesSection = () => {
       {/* Background Image with Mask */}
       <div className="absolute inset-0 w-full h-full z-0">
         <img
-          src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&h=1080&fit=crop"
+          src="/images/renders/clubhouse-dusk.webp"
           alt="Clubhouse At AarunyaVillas – 5BHK Triplex Villas In Tukkuguda"
           className="w-full h-full object-cover"
         />

@@ -35,18 +35,19 @@ const NavBar = () => {
           path: "/villa/the-aira",
         },
         {
-          label: "Aura",
-          id: "the-aura",
-          path: "/villa/the-aura",
-        },
-        {
           label: "Arna",
           id: "the-arna",
           path: "/villa/the-arna",
         },
+        {
+          label: "Aura",
+          id: "the-aura",
+          path: "/villa/the-aura",
+        },
       ],
     },
     { label: "Specifications", id: "specifications", path: "/specifications" },
+    { label: "Blog", id: "blog", path: "/blog" },
   ];
 
   const toggleSubmenu = (id) => {

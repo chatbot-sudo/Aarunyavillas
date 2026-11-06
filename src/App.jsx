@@ -23,6 +23,8 @@ import SpecificationsPage from "./pages/SpecificationsPage";
 import SpecificationsTeaserSection from "./sections/SpecificationsTeaserSection";
 import ThankYouPage from "./pages/ThankYouPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import BlogPage from "./pages/BlogPage";
+import BlogPostPage from "./pages/BlogPostPage";
 import InteractiveLightCursor from "./components/InteractiveLightCursor";
 import SplashScreen from "./components/SplashScreen";
 import OnloadPopupForm from "./components/OnloadPopupForm";
@@ -120,6 +122,8 @@ const App = () => {
           <Route path="/specifications" element={<SpecificationsPage />} />
           <Route path="/thank-you" element={<ThankYouPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
         </Routes>
         <Analytics />
       </Router>

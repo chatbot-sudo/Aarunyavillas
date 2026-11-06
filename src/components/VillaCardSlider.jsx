@@ -116,7 +116,7 @@ const VillaCardSlider = () => {
               </div>
 
               <img
-                src={`/images/${villa.color}.jpg`}
+                src={villa.image}
                 alt={`Villa ${villa.name} – 5BHK Triplex Villas For Sale In Tukkuguda – AarunyaVillas`}
                 className="drinks transition-transform duration-300 group-hover:scale-110"
               />
