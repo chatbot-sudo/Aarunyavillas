@@ -200,7 +200,7 @@ const ProjectHighlightsSection = () => {
         </div>
       ) : (
         <img
-          src="/images/renders/highlight-villa.webp"
+          src="/images/big-img.png"
           alt="Luxury 5BHK Triplex Villa Exterior In Tukkuguda"
           className="big-img"
         />

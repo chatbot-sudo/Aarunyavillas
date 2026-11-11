@@ -12,8 +12,13 @@ import { PostMeta } from "./BlogPage";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const Paragraph = ({ parts }) => (
-  <p className="font-paragraph text-[#2f3d1f] text-base md:text-[1.125rem] leading-[1.85] mb-6">
+const PARAGRAPH_CLASS =
+  "font-paragraph text-[#2f3d1f] text-base md:text-[1.125rem] leading-[1.85] mb-6";
+const LEAD_PARAGRAPH_CLASS =
+  "font-paragraph text-dark-brown text-lg md:text-2xl leading-[1.6] mb-8";
+
+const Paragraph = ({ parts, className = PARAGRAPH_CLASS }) => (
+  <p className={className}>
     {parts.map((part, i) =>
       typeof part === "string" ? (
         part
@@ -104,18 +109,13 @@ const BlogPostPage = () => {
         <div className="px-5 md:px-12 lg:px-20 py-14 md:py-20">
           <div className="max-w-3xl mx-auto">
             <div className="post-section mb-4">
-              {post.intro.map((parts, i) =>
-                i === 0 ? (
-                  <p
-                    key={i}
-                    className="font-paragraph text-dark-brown text-lg md:text-2xl leading-[1.6] mb-8"
-                  >
-                    {parts.join("")}
-                  </p>
-                ) : (
-                  <Paragraph key={i} parts={parts} />
-                )
-              )}
+              {post.intro.map((parts, i) => (
+                <Paragraph
+                  key={i}
+                  parts={parts}
+                  className={i === 0 ? LEAD_PARAGRAPH_CLASS : PARAGRAPH_CLASS}
+                />
+              ))}
             </div>
 
             {post.sections.map((section) => (

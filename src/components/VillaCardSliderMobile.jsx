@@ -1,26 +1,19 @@
 import { villaProfiles } from "../constants";
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import PhoneVerificationPopup from "./PhoneVerificationPopup";
+import { useEnquiry } from "../context/EnquiryContext";
 
 const VillaCardSliderMobile = () => {
   const navigate = useNavigate();
-  const [isPhoneVerified, setIsPhoneVerified] = useState(false);
+  const { isVerified } = useEnquiry();
   const [showPhonePopup, setShowPhonePopup] = useState(false);
   const [pendingVilla, setPendingVilla] = useState(null);
-
-  // Check localStorage on mount
-  useEffect(() => {
-    const verified = localStorage.getItem("phoneVerified");
-    if (verified === "true") {
-      setIsPhoneVerified(true);
-    }
-  }, []);
 
   const handleVillaClick = (villa) => {
     const villaId = villa.id;
 
-    if (!isPhoneVerified) {
+    if (!isVerified) {
       setPendingVilla(villa);
       setShowPhonePopup(true);
       return;
@@ -34,7 +27,6 @@ const VillaCardSliderMobile = () => {
   };
 
   const handlePhoneSuccess = () => {
-    setIsPhoneVerified(true);
     setPendingVilla(null);
   };
 

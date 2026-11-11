@@ -1,25 +1,19 @@
 import { useGSAP } from "@gsap/react";
 import { villaProfiles } from "../constants";
 import gsap from "gsap";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { useMediaQuery } from "react-responsive";
 import { useNavigate } from "react-router-dom";
 import ProjectAccessModal from "./ProjectAccessModal";
+import { useEnquiry } from "../context/EnquiryContext";
 
 const VillaCardSlider = () => {
   const sliderRef = useRef();
   const navigate = useNavigate();
-  const [isPhoneVerified, setIsPhoneVerified] = useState(false);
+  const { isVerified } = useEnquiry();
   const [showPhonePopup, setShowPhonePopup] = useState(false);
   const [pendingVilla, setPendingVilla] = useState(null);
 
-  // Check localStorage on mount
-  useEffect(() => {
-    const verified = localStorage.getItem("phoneVerified");
-    if (verified === "true") {
-      setIsPhoneVerified(true);
-    }
-  }, []);
 
   const isTablet = useMediaQuery({
     query: "(max-width: 1024px)",
@@ -28,7 +22,7 @@ const VillaCardSlider = () => {
   const handleVillaClick = (villa) => {
     const villaId = villa.id;
 
-    if (!isPhoneVerified) {
+    if (!isVerified) {
       setPendingVilla(villa);
       setShowPhonePopup(true);
       return;
@@ -140,9 +134,6 @@ const VillaCardSlider = () => {
         onClose={() => {
           setShowPhonePopup(false);
           setPendingVilla(null);
-        }}
-        onSuccess={() => {
-          setIsPhoneVerified(true);
         }}
         pendingVillaId={pendingVilla?.id}
         villaName={pendingVilla?.name}

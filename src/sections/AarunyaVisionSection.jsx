@@ -88,7 +88,7 @@ const AarunyaVisionSection = () => {
 
           <div className="vision-image-wrap hidden lg:flex lg:col-span-6 items-stretch justify-end overflow-hidden">
             <img
-              src="/images/renders/double-height.webp"
+              src="/images/houselight.png"
               alt="5BHK Triplex Premium Villas In Tukkuguda – AarunyaVillas, Greenrich Highlands"
               className="vision-image w-full h-full object-cover will-change-transform"
             />

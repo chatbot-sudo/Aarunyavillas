@@ -9,7 +9,7 @@ const villaProfiles = [
     id: "the-aira",
     name: "Aira",
     color: "blue",
-    image: "/images/renders/aira.webp",
+    image: "/images/blue.jpg",
     rotation: "md:rotate-[-8deg] rotate-0",
     sqft: "5,650 sq.ft",
     description:
@@ -19,7 +19,7 @@ const villaProfiles = [
     id: "the-arna",
     name: "Arna",
     color: "brown",
-    image: "/images/renders/arna.webp",
+    image: "/images/brown.jpg",
     rotation: "md:rotate-[8deg] rotate-0",
     sqft: "7,150 sq.ft",
     description:
@@ -29,7 +29,7 @@ const villaProfiles = [
     id: "the-aura",
     name: "Aura",
     color: "red",
-    image: "/images/renders/aura.webp",
+    image: "/images/red.jpg",
     rotation: "md:rotate-[-8deg] rotate-0",
     sqft: "6,600 sq.ft",
     description:

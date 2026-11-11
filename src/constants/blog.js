@@ -15,7 +15,7 @@ export const blogPosts = [
     date: "2026-08-01",
     author: "Team Aarunya",
     category: "Lifestyle",
-    cover: "/images/renders/aira.webp",
+    cover: "/images/blue.jpg",
     coverAlt: "Aira villa at AarunyaVillas – Luxury Villas In Tukkuguda",
     seo: {
       title: "Luxury Is About How You Live | Luxury Villas In Tukkuguda | AarunyaVillas",
@@ -59,7 +59,7 @@ export const blogPosts = [
       {
         heading: "Energy-Centric Villas",
         image: {
-          src: "/images/renders/double-height.webp",
+          src: "/images/houselight.png",
           alt: "Double-height courtyard inside an Aarunya villa – Energy-Centric Villas In Tukkuguda",
         },
         paragraphs: [
@@ -87,7 +87,7 @@ export const blogPosts = [
       {
         heading: "Wellness Is Becoming a Way of Living.",
         image: {
-          src: "/images/renders/clubhouse.webp",
+          src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&h=1080&fit=crop",
           alt: "Club Aarunya, the 50,000 sq. ft. clubhouse at AarunyaVillas, Tukkuguda",
         },
         paragraphs: [
@@ -107,7 +107,7 @@ export const blogPosts = [
       {
         heading: "Nature Is a Necessity.",
         image: {
-          src: "/images/renders/central-park.webp",
+          src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&h=1080&fit=crop",
           alt: "4-acre biophilic park at AarunyaVillas – Upcoming Villas In Tukkuguda",
         },
         paragraphs: [
