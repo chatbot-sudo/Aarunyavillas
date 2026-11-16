@@ -1,24 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useEnquiry } from "../context/EnquiryContext";
 import ProjectAccessModal from "./ProjectAccessModal";
-import { isLeadCaptured, onLeadCaptured } from "../utils/leadCapture";
 
 const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [expandedMenus, setExpandedMenus] = useState({});
-  const [isPhoneVerified, setIsPhoneVerified] = useState(isLeadCaptured());
   const [showPhonePopup, setShowPhonePopup] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const { openEnquireModal } = useEnquiry();
+  const { openEnquireModal, isVerified } = useEnquiry();
 
-  // Stay in sync with lead capture done in any other component/tab.
-  useEffect(() => {
-    const sync = () => setIsPhoneVerified(isLeadCaptured());
-    sync();
-    return onLeadCaptured(sync);
-  }, []);
 
   const menuItems = [
     { label: "Home", id: "hero", path: "/" },
@@ -58,9 +50,7 @@ const NavBar = () => {
   };
 
   const handleMenuClick = (item) => {
-    // isPhoneVerified is kept in sync via the lead-captured broadcast, so a
-    // visitor who just submitted a form elsewhere is never re-prompted.
-    if (item.id === "plans" && !isPhoneVerified) {
+    if (item.id === "plans" && !isVerified) {
       setShowPhonePopup(true);
       return;
     }
@@ -278,7 +268,6 @@ const NavBar = () => {
         isOpen={showPhonePopup}
         onClose={() => setShowPhonePopup(false)}
         onSuccess={() => {
-          setIsPhoneVerified(true);
           toggleSubmenu("plans");
         }}
         title="Exclusive Access"

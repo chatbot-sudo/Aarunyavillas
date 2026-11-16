@@ -12,7 +12,12 @@ import { PostMeta } from "./BlogPage";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const Paragraph = ({ parts, className = "font-paragraph text-[#2f3d1f] text-base md:text-[1.125rem] leading-[1.85] mb-6" }) => (
+const PARAGRAPH_CLASS =
+  "font-paragraph text-[#2f3d1f] text-base md:text-[1.125rem] leading-[1.85] mb-6";
+const LEAD_PARAGRAPH_CLASS =
+  "font-paragraph text-dark-brown text-lg md:text-2xl leading-[1.6] mb-8";
+
+const Paragraph = ({ parts, className = PARAGRAPH_CLASS }) => (
   <p className={className}>
     {parts.map((part, i) =>
       typeof part === "string" ? (
@@ -75,24 +80,6 @@ const BlogPostPage = () => {
 
       <article>
         {/* Hero */}
-        {post.coverHasText ? (
-          <header className="bg-[#1f3810] w-full px-5 md:px-12 lg:px-20 pt-32 md:pt-40 pb-10 md:pb-14">
-            <div className="max-w-5xl mx-auto">
-              <Link
-                to="/blog"
-                className="post-hero-reveal inline-flex items-center gap-2 text-white/80 hover:text-white text-xs md:text-sm uppercase tracking-[0.3em] font-paragraph mb-6"
-              >
-                ← All articles
-              </Link>
-              <h1 className="post-hero-reveal text-3xl sm:text-4xl md:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-6">
-                {post.title}
-              </h1>
-              <div className="post-hero-reveal">
-                <PostMeta post={post} light />
-              </div>
-            </div>
-          </header>
-        ) : (
         <header className="relative w-full min-h-[70vh] md:min-h-[85vh] flex items-end overflow-hidden">
           <img
             src={post.cover}
@@ -117,31 +104,18 @@ const BlogPostPage = () => {
             </div>
           </div>
         </header>
-        )}
-
-        {post.coverHasText && (
-          <div className="bg-[linear-gradient(#1f3810_50%,transparent_50%)] px-5 md:px-12 lg:px-20">
-            <figure className="post-hero-reveal max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-2xl">
-              <img src={post.cover} alt={post.coverAlt} className="w-full h-auto block" />
-            </figure>
-          </div>
-        )}
 
         {/* Body */}
         <div className="px-5 md:px-12 lg:px-20 py-14 md:py-20">
           <div className="max-w-3xl mx-auto">
             <div className="post-section mb-4">
-              {post.intro.map((parts, i) =>
-                i === 0 ? (
-                  <Paragraph
-                    key={i}
-                    parts={parts}
-                    className="font-paragraph text-dark-brown text-lg md:text-2xl leading-[1.6] mb-8"
-                  />
-                ) : (
-                  <Paragraph key={i} parts={parts} />
-                )
-              )}
+              {post.intro.map((parts, i) => (
+                <Paragraph
+                  key={i}
+                  parts={parts}
+                  className={i === 0 ? LEAD_PARAGRAPH_CLASS : PARAGRAPH_CLASS}
+                />
+              ))}
             </div>
 
             {post.sections.map((section) => (
@@ -207,7 +181,7 @@ const BlogPostPage = () => {
                   to={`/blog/${p.slug}`}
                   className="group rounded-2xl overflow-hidden bg-white border border-dark-brown/10 shadow-md hover:shadow-xl transition-shadow"
                 >
-                  <img src={p.cover} alt={p.coverAlt} loading="lazy" className="w-full aspect-[16/9] object-cover" />
+                  <img src={p.cover} alt={p.coverAlt} loading="lazy" className="w-full aspect-[16/10] object-cover" />
                   <div className="p-6">
                     <h3 className="text-lg font-bold text-dark-brown leading-snug">{p.title}</h3>
                   </div>

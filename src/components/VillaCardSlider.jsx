@@ -1,25 +1,19 @@
 import { useGSAP } from "@gsap/react";
 import { villaProfiles } from "../constants";
 import gsap from "gsap";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { useMediaQuery } from "react-responsive";
 import { useNavigate } from "react-router-dom";
 import ProjectAccessModal from "./ProjectAccessModal";
-import { isLeadCaptured, onLeadCaptured } from "../utils/leadCapture";
+import { useEnquiry } from "../context/EnquiryContext";
 
 const VillaCardSlider = () => {
   const sliderRef = useRef();
   const navigate = useNavigate();
-  const [isPhoneVerified, setIsPhoneVerified] = useState(isLeadCaptured());
+  const { isVerified } = useEnquiry();
   const [showPhonePopup, setShowPhonePopup] = useState(false);
   const [pendingVilla, setPendingVilla] = useState(null);
 
-  // Stay in sync with lead capture done in any other component/tab.
-  useEffect(() => {
-    const sync = () => setIsPhoneVerified(isLeadCaptured());
-    sync();
-    return onLeadCaptured(sync);
-  }, []);
 
   const isTablet = useMediaQuery({
     query: "(max-width: 1024px)",
@@ -28,9 +22,7 @@ const VillaCardSlider = () => {
   const handleVillaClick = (villa) => {
     const villaId = villa.id;
 
-    // isPhoneVerified is kept in sync via the lead-captured broadcast, so a
-    // visitor who just submitted a form elsewhere is never re-prompted.
-    if (!isPhoneVerified) {
+    if (!isVerified) {
       setPendingVilla(villa);
       setShowPhonePopup(true);
       return;
@@ -142,9 +134,6 @@ const VillaCardSlider = () => {
         onClose={() => {
           setShowPhonePopup(false);
           setPendingVilla(null);
-        }}
-        onSuccess={() => {
-          setIsPhoneVerified(true);
         }}
         pendingVillaId={pendingVilla?.id}
         villaName={pendingVilla?.name}

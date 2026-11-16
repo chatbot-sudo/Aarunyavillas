@@ -26,6 +26,7 @@ const BlogPage = () => {
   useSeo(SEO.blog);
   const containerRef = useRef(null);
   const posts = getSortedPosts();
+  const [featured, ...rest] = posts;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -66,42 +67,68 @@ const BlogPage = () => {
 
       <section className="px-5 md:px-12 lg:px-20 py-14 md:py-20">
         <div className="max-w-7xl mx-auto">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {posts.map((post, index) => (
-              <Link
-                key={post.slug}
-                to={`/blog/${post.slug}`}
-                className="blog-reveal group flex flex-col rounded-2xl overflow-hidden bg-white border border-dark-brown/10 shadow-md hover:shadow-xl transition-shadow duration-300"
-              >
-                <div className="relative overflow-hidden aspect-[16/9]">
-                  <img
-                    src={post.cover}
-                    alt={post.coverAlt}
-                    loading={index < 3 ? "eager" : "lazy"}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6 flex flex-col flex-1">
-                  {index === 0 && (
-                    <span className="inline-block self-start mb-4 px-3 py-1 rounded-full bg-dark-brown text-milk text-[10px] uppercase tracking-[0.25em] font-paragraph">
-                      Latest
-                    </span>
-                  )}
-                  <h2 className="text-xl font-bold text-dark-brown leading-snug mb-3">
-                    {post.title}
-                  </h2>
-                  <p className="font-paragraph text-[#3a4a25] text-sm leading-relaxed mb-5 flex-1">
-                    {post.excerpt}
-                  </p>
-                  <PostMeta post={post} />
-                  <span className="mt-6 inline-flex items-center gap-2 text-dark-brown font-bold uppercase tracking-[0.15em] text-xs">
-                    Read article
-                    <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          {/* Featured post */}
+          {featured && (
+            <Link
+              to={`/blog/${featured.slug}`}
+              className="blog-reveal group grid lg:grid-cols-2 gap-0 rounded-2xl overflow-hidden bg-white border border-dark-brown/10 shadow-xl hover:shadow-2xl transition-shadow duration-300"
+            >
+              <div className="relative overflow-hidden aspect-[16/10] lg:aspect-auto lg:min-h-[420px]">
+                <img
+                  src={featured.cover}
+                  alt={featured.coverAlt}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-6 sm:p-8 md:p-12 flex flex-col justify-center">
+                <span className="inline-block self-start mb-5 px-3 py-1 rounded-full bg-dark-brown text-milk text-[10px] md:text-xs uppercase tracking-[0.25em] font-paragraph">
+                  Latest
+                </span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-dark-brown leading-tight mb-5">
+                  {featured.title}
+                </h2>
+                <p className="font-paragraph text-[#3a4a25] text-base md:text-lg leading-relaxed mb-6">
+                  {featured.excerpt}
+                </p>
+                <PostMeta post={featured} />
+                <span className="mt-8 inline-flex items-center gap-2 text-dark-brown font-bold uppercase tracking-[0.15em] text-sm">
+                  Read article
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </span>
+              </div>
+            </Link>
+          )}
+
+          {/* More posts */}
+          {rest.length > 0 && (
+            <div className="mt-14 md:mt-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+              {rest.map((post) => (
+                <Link
+                  key={post.slug}
+                  to={`/blog/${post.slug}`}
+                  className="blog-reveal group flex flex-col rounded-2xl overflow-hidden bg-white border border-dark-brown/10 shadow-md hover:shadow-xl transition-shadow duration-300"
+                >
+                  <div className="relative overflow-hidden aspect-[16/10]">
+                    <img
+                      src={post.cover}
+                      alt={post.coverAlt}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-6 flex flex-col flex-1">
+                    <h2 className="text-xl font-bold text-dark-brown leading-snug mb-3">
+                      {post.title}
+                    </h2>
+                    <p className="font-paragraph text-[#3a4a25] text-sm leading-relaxed mb-5 flex-1">
+                      {post.excerpt}
+                    </p>
+                    <PostMeta post={post} />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

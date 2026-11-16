@@ -1,28 +1,19 @@
 import { villaProfiles } from "../constants";
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import PhoneVerificationPopup from "./PhoneVerificationPopup";
-import { isLeadCaptured, onLeadCaptured } from "../utils/leadCapture";
+import { useEnquiry } from "../context/EnquiryContext";
 
 const VillaCardSliderMobile = () => {
   const navigate = useNavigate();
-  const [isPhoneVerified, setIsPhoneVerified] = useState(isLeadCaptured());
+  const { isVerified } = useEnquiry();
   const [showPhonePopup, setShowPhonePopup] = useState(false);
   const [pendingVilla, setPendingVilla] = useState(null);
-
-  // Stay in sync with lead capture done in any other component/tab.
-  useEffect(() => {
-    const sync = () => setIsPhoneVerified(isLeadCaptured());
-    sync();
-    return onLeadCaptured(sync);
-  }, []);
 
   const handleVillaClick = (villa) => {
     const villaId = villa.id;
 
-    // isPhoneVerified is kept in sync via the lead-captured broadcast, so a
-    // visitor who just submitted a form elsewhere is never re-prompted.
-    if (!isPhoneVerified) {
+    if (!isVerified) {
       setPendingVilla(villa);
       setShowPhonePopup(true);
       return;
@@ -36,7 +27,6 @@ const VillaCardSliderMobile = () => {
   };
 
   const handlePhoneSuccess = () => {
-    setIsPhoneVerified(true);
     setPendingVilla(null);
   };
 

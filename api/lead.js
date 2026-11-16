@@ -1,34 +1,71 @@
 /**
- * Server-side Sell.do lead submission (Vercel Serverless Function).
+ * Vercel serverless function: forwards a website lead to the Sell.do CRM.
  *
- * The Sell.do API key is read from the SELLDO_API_KEY environment variable and
- * NEVER shipped to the browser. The shared logic lives in ./_leadCore.js so the
- * local Vite dev middleware behaves identically.
- *
- * Required setup:
- *   1. Rotate the old key in Sell.do (the previous key was exposed in client code).
- *   2. Add the NEW key as SELLDO_API_KEY in Vercel → Project → Settings → Environment Variables.
+ * Keeps the Sell.do API key on the server (SELL_DO_API_KEY env var) so it is
+ * never shipped in the browser bundle, and sends exactly one create request
+ * per submission so the client can tell whether it actually succeeded.
  */
 
-import { createSellDoLead, parseLeadBody } from "./_leadCore.js";
+const SELL_DO_ENDPOINT = "https://app.sell.do/api/leads/create";
+
+const NAME_RE = /^[\p{L}\p{M}\s.'-]{2,60}$/u;
+const PHONE_RE = /^[6-9]\d{9}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const clean = (value, max) => String(value ?? "").trim().slice(0, max);
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return res.status(405).json({ success: false, error: "Method not allowed" });
+    return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { name, phone, email, note, srd } = parseLeadBody(req.body);
-  const result = await createSellDoLead({
-    name,
-    phone,
-    email,
-    note,
-    srd,
-    apiKey: process.env.SELLDO_API_KEY,
-  });
+  const apiKey = process.env.SELL_DO_API_KEY;
+  if (!apiKey) {
+    console.error("SELL_DO_API_KEY is not configured");
+    return res.status(500).json({ error: "Lead service is not configured" });
+  }
 
-  return res
-    .status(result.status)
-    .json(result.ok ? { success: true } : { success: false, error: result.error });
+  const body = typeof req.body === "string" ? safeParse(req.body) : req.body || {};
+  const name = clean(body.name, 60);
+  const phone = clean(body.phone, 10);
+  const email = clean(body.email, 254);
+  const note = clean(body.note, 200) || "Website Lead";
+  const srd = clean(body.srd, 100);
+
+  if (!NAME_RE.test(name) || !PHONE_RE.test(phone) || !EMAIL_RE.test(email) || body.consent !== true) {
+    return res.status(400).json({ error: "Invalid lead details" });
+  }
+
+  const params = new URLSearchParams();
+  params.append("sell_do[form][lead][name]", name);
+  params.append("sell_do[form][lead][email]", email);
+  params.append("sell_do[form][lead][phone]", phone);
+  params.append("sell_do[form][note][content]", note);
+  if (srd) params.append("sell_do[campaign][srd]", srd);
+  params.append("api_key", apiKey);
+
+  try {
+    const upstream = await fetch(`${SELL_DO_ENDPOINT}?${params.toString()}`, {
+      method: "POST",
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!upstream.ok) {
+      const text = await upstream.text().catch(() => "");
+      console.error("Sell.do rejected lead", upstream.status, text.slice(0, 500));
+      return res.status(502).json({ error: "CRM rejected the lead" });
+    }
+    return res.status(200).json({ success: true });
+  } catch (error) {
+    console.error("Sell.do request failed", error);
+    return res.status(502).json({ error: "CRM unreachable" });
+  }
+}
+
+function safeParse(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return {};
+  }
 }

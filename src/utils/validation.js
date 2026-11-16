@@ -18,32 +18,27 @@ export const validateName = (name) => {
   if (trimmed.length > 60) {
     return "Name cannot exceed 60 characters";
   }
-  // Allow letters from any script (Latin, Telugu, Hindi/Devanagari, etc.),
-  // combining marks (accents like "José"), spaces, dots, hyphens, apostrophes.
+  // Allow letters in any script (incl. combining marks for Indic scripts),
+  // spaces, dots, hyphens, and apostrophes
   const nameRegex = /^[\p{L}\p{M}\s.'-]+$/u;
   if (!nameRegex.test(trimmed)) {
-    return "Please enter a valid name";
+    return "Please enter a valid name (letters only)";
   }
   return "";
 };
 
 /**
- * Normalises raw phone input into at most 10 local digits.
- * Strips non-digits, drops a pasted +91 country code or a leading 0,
- * then caps at 10 digits. Used by the form inputs so pasting a value
- * like "+91 98765 43210" keeps all 10 digits instead of truncating.
+ * Normalises phone input to at most 10 digits. Strips spaces, dashes and
+ * other formatting, and drops a leading +91 / 91 / 0 prefix so pasted
+ * numbers like "+91 98765 43210" or "098765 43210" become "9876543210".
  * @param {string} raw
  * @returns {string}
  */
-export const normalizePhoneInput = (raw) => {
-  let cleaned = String(raw || "").replace(/\D/g, "");
-  if (cleaned.length > 10 && cleaned.startsWith("91")) {
-    cleaned = cleaned.slice(2);
-  }
-  if (cleaned.length > 10 && cleaned.startsWith("0")) {
-    cleaned = cleaned.slice(1);
-  }
-  return cleaned.slice(0, 10);
+export const normalizePhone = (raw) => {
+  let digits = (raw || "").replace(/\D/g, "");
+  if (digits.length > 10 && digits.startsWith("91")) digits = digits.slice(2);
+  if (digits.length > 10 && digits.startsWith("0")) digits = digits.replace(/^0+/, "");
+  return digits.slice(0, 10);
 };
 
 /**

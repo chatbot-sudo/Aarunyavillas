@@ -360,18 +360,6 @@ export const villaDetails = {
         description: "East facing plan optimizes morning sunlight and natural ventilation"
       },
       {
-        variant: "East",
-        floor: "East Facing",
-        features: ["Living Room", "Dining Area", "Modern Kitchen", "Master Suite", "2 Guest Rooms", "Study Area", "3 Bathrooms", "Balconies", "Utility"],
-        sqft: "5,650 sq.ft",
-        images: [
-          { label: "Ground Floor", image: "/2d floor plans/5K east style B-01.png" },
-          { label: "First Floor", image: "/2d floor plans/5K east style B-02.png" },
-          { label: "Second Floor", image: "/2d floor plans/5K east style B-03.png" },
-        ],
-        description: "East facing plan with alternate layout optimizing morning sunlight"
-      },
-      {
         variant: "West",
         floor: "West Facing",
         features: ["Open Living Area", "Gourmet Kitchen", "Master Bedroom with Walk-in", "2 Bedrooms", "Flex Space", "3.5 Bathrooms", "Private Terrace", "Utility"],
@@ -382,18 +370,6 @@ export const villaDetails = {
           { label: "Second Floor", image: "/2d floor plans/5K west facting A-03.png" },
         ],
         description: "West facing plan designed for sunset views and evening ambiance"
-      },
-      {
-        variant: "West",
-        floor: "West Facing",
-        features: ["Open Living Area", "Gourmet Kitchen", "Master Bedroom with Walk-in", "2 Bedrooms", "Flex Space", "3.5 Bathrooms", "Private Terrace", "Utility"],
-        sqft: "5,650 sq.ft",
-        images: [
-          { label: "Ground Floor", image: "/2d floor plans/5K west style B-01.png" },
-          { label: "First Floor", image: "/2d floor plans/5K west style B-02.png" },
-          { label: "Second Floor", image: "/2d floor plans/5K west style B-03.png" },
-        ],
-        description: "West facing plan with alternate layout maximizing evening light"
       },
     ],
 
