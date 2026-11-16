@@ -6,6 +6,7 @@ import {
   validatePhone,
   validateEmail,
   validateConsent,
+  normalizePhoneInput,
 } from "../utils/validation";
 
 /**
@@ -30,11 +31,12 @@ const ProjectAccessModal = ({
     name: "",
     phone: "",
     email: "",
-    consent: true,
+    consent: false,
   });
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   if (!isOpen) return null;
 
@@ -75,52 +77,47 @@ const ProjectAccessModal = ({
     if (!validateAll() || isSubmitting) return;
 
     setIsSubmitting(true);
+    setSubmitError("");
 
-    try {
-      const noteContent = `Project Access Lead - ${villaName || pendingVillaId || "Floor Plans"}`;
+    const noteContent = `Project Access Lead - ${villaName || pendingVillaId || "Floor Plans"}`;
 
-      // Submit lead to Sell.do CRM API
-      await submitSellDoLead({
-        name: formData.name,
-        phone: formData.phone,
-        email: formData.email,
-        note: noteContent,
-      });
+    // Submit lead to the CRM. On success the service persists the "verified"
+    // flag and broadcasts it (see leadCapture), so other gating components stop
+    // re-prompting. We only grant access / navigate when it truly succeeded.
+    const result = await submitSellDoLead({
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email,
+      note: noteContent,
+    });
 
-      // Persist verification
-      localStorage.setItem("phoneVerified", "true");
-      localStorage.setItem("userPhone", formData.phone);
-      localStorage.setItem("userName", formData.name);
-      localStorage.setItem("userEmail", formData.email);
-
-      // Reset & close
-      setFormData({ name: "", phone: "", email: "", consent: true });
-      setErrors({});
-      setTouched({});
-      onClose?.();
-
-      // Trigger success callback (e.g., expand plans submenu)
-      if (onSuccess) {
-        onSuccess();
-      }
-
-      // If pendingVillaId provided, navigate to that destination project page
-      // Note: As specified, for project leads do NOT redirect to thank you page; proceed to project page!
-      if (pendingVillaId) {
-        navigate(`/villa/${pendingVillaId}`);
-        setTimeout(() => {
-          window.scrollTo(0, 0);
-        }, 100);
-      }
-    } catch (err) {
-      console.error("Project access lead submission error:", err);
-      onClose?.();
-      if (onSuccess) onSuccess();
-      if (pendingVillaId) {
-        navigate(`/villa/${pendingVillaId}`);
-      }
-    } finally {
+    if (!result.success) {
+      setSubmitError(
+        "Sorry, we couldn't submit your details. Please try again or call us directly."
+      );
       setIsSubmitting(false);
+      return;
+    }
+
+    // Reset & close
+    setFormData({ name: "", phone: "", email: "", consent: false });
+    setErrors({});
+    setTouched({});
+    setIsSubmitting(false);
+    onClose?.();
+
+    // Trigger success callback (e.g., expand plans submenu)
+    if (onSuccess) {
+      onSuccess();
+    }
+
+    // If pendingVillaId provided, navigate to that destination project page.
+    // Note: for project leads do NOT redirect to thank you page; proceed to project page.
+    if (pendingVillaId) {
+      navigate(`/villa/${pendingVillaId}`);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+      }, 100);
     }
   };
 
@@ -201,11 +198,11 @@ const ProjectAccessModal = ({
               </span>
               <input
                 type="tel"
-                maxLength={10}
+                inputMode="numeric"
                 value={formData.phone}
                 onBlur={() => handleBlur("phone")}
                 onChange={(e) => {
-                  const cleaned = e.target.value.replace(/\D/g, "");
+                  const cleaned = normalizePhoneInput(e.target.value);
                   setFormData((prev) => ({ ...prev, phone: cleaned }));
                   if (errors.phone) {
                     setErrors((prev) => ({ ...prev, phone: validatePhone(cleaned) }));
@@ -289,6 +286,13 @@ const ProjectAccessModal = ({
               </p>
             )}
           </div>
+
+          {/* Submission error */}
+          {submitError && (
+            <p className="text-red-500 text-xs pl-1 flex items-center gap-1" role="alert">
+              <span>⚠</span> {submitError}
+            </p>
+          )}
 
           {/* Submit Button */}
           <button

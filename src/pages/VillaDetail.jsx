@@ -235,7 +235,7 @@ const VillaDetail = () => {
 
           {isMenuOpen && (
             <div className="absolute top-full right-0 mt-2 w-56 bg-dark-brown/95 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden shadow-2xl animate-fade-in flex flex-col">
-              {['the-aira', 'the-aura', 'the-arna'].map((id) => {
+              {['the-aira', 'the-arna', 'the-aura'].map((id) => {
                 const v = villaDetails[id];
                 return (
                   <button
@@ -589,8 +589,8 @@ const VillaDetail = () => {
           <div className="grid md:grid-cols-3 gap-px bg-dark-brown/10 border border-dark-brown/10">
             {[
               { id: "the-aira", name: "AIRA" },
-              { id: "the-aura", name: "AURA" },
               { id: "the-arna", name: "ARNA" },
+              { id: "the-aura", name: "AURA" },
             ].map(({ id, name }) => {
               const v = villaDetails[id];
               const isActive = id === villaId;

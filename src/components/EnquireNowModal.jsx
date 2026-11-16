@@ -7,6 +7,7 @@ import {
   validatePhone,
   validateEmail,
   validateConsent,
+  normalizePhoneInput,
 } from "../utils/validation";
 
 /**
@@ -25,11 +26,12 @@ const EnquireNowModal = () => {
     name: "",
     phone: "",
     email: "",
-    consent: true,
+    consent: false,
   });
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   if (!isEnquireModalOpen) return null;
 
@@ -70,31 +72,31 @@ const EnquireNowModal = () => {
     if (!validateAll() || isSubmitting) return;
 
     setIsSubmitting(true);
+    setSubmitError("");
 
-    try {
-      // Push lead to Sell.do CRM with separate note identifier for Enquire Now
-      await submitSellDoLead({
-        name: formData.name,
-        phone: formData.phone,
-        email: formData.email,
-        note: "Enquire Now Menu Form Lead",
-      });
+    // Push lead to the CRM with a note identifying the Enquire Now form.
+    const result = await submitSellDoLead({
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email,
+      note: "Enquire Now Menu Form Lead",
+    });
 
-      // Reset form and close modal
-      setFormData({ name: "", phone: "", email: "", consent: true });
-      setErrors({});
-      setTouched({});
-      closeEnquireModal();
-
-      // Redirect to Thank You page as required
-      navigate("/thank-you");
-    } catch (err) {
-      console.error("Enquire Now lead submission error:", err);
-      closeEnquireModal();
-      navigate("/thank-you");
-    } finally {
+    if (!result.success) {
+      setSubmitError(
+        "Sorry, we couldn't submit your enquiry. Please try again or call us directly."
+      );
       setIsSubmitting(false);
+      return;
     }
+
+    // Success: reset form, close modal, go to Thank You page.
+    setFormData({ name: "", phone: "", email: "", consent: false });
+    setErrors({});
+    setTouched({});
+    setIsSubmitting(false);
+    closeEnquireModal();
+    navigate("/thank-you");
   };
 
   return (
@@ -179,11 +181,11 @@ const EnquireNowModal = () => {
               </span>
               <input
                 type="tel"
-                maxLength={10}
+                inputMode="numeric"
                 value={formData.phone}
                 onBlur={() => handleBlur("phone")}
                 onChange={(e) => {
-                  const cleaned = e.target.value.replace(/\D/g, "");
+                  const cleaned = normalizePhoneInput(e.target.value);
                   setFormData((prev) => ({ ...prev, phone: cleaned }));
                   if (errors.phone) {
                     setErrors((prev) => ({ ...prev, phone: validatePhone(cleaned) }));
@@ -267,6 +269,13 @@ const EnquireNowModal = () => {
               </p>
             )}
           </div>
+
+          {/* Submission error */}
+          {submitError && (
+            <p className="text-red-400 text-xs pl-1 flex items-center gap-1" role="alert">
+              <span>⚠</span> {submitError}
+            </p>
+          )}
 
           {/* Submit Button */}
           <div className="pt-1.5">

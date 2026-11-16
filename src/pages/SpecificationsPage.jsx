@@ -101,7 +101,7 @@ const SpecificationsPage = () => {
       <section className="px-5 md:px-12 lg:px-20 mb-16 md:mb-24">
         <div className="max-w-7xl mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
           <img
-            src="/images/blue.jpg"
+            src="/images/renders/living.webp"
             alt="Premium Specifications – 5BHK Triplex Villas In Tukkuguda"
             className="w-full h-[260px] sm:h-[360px] md:h-[460px] lg:h-[540px] object-cover"
             loading="lazy"

@@ -1,12 +1,17 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { submitSellDoLead } from "../services/sellDoService";
+import { isLeadCaptured, onLeadCaptured } from "../utils/leadCapture";
 import {
   validateName,
   validatePhone,
   validateEmail,
   validateConsent,
+  normalizePhoneInput,
 } from "../utils/validation";
+
+// Routes where the onload popup must never appear.
+const SUPPRESSED_ROUTES = ["/thank-you", "/privacy-policy"];
 
 /**
  * Onload Popup Form Component
@@ -23,28 +28,36 @@ const OnloadPopupForm = ({ splashDone = true }) => {
     name: "",
     phone: "",
     email: "",
-    consent: true,
+    consent: false,
   });
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
-    // Check if user is already verified or previously dismissed in this session
-    const isVerified = localStorage.getItem("phoneVerified") === "true";
-    const isDismissed = sessionStorage.getItem("aarunya_onload_dismissed") === "true";
-
-    if (isVerified || isDismissed) {
-      return;
-    }
-
-    // Trigger popup after 8 seconds delay
+    // Trigger the popup after an 8s delay, but re-check eligibility when the
+    // timer actually fires (not just at mount). This prevents the popup from
+    // appearing after the visitor has already submitted a form elsewhere, or
+    // on the thank-you / privacy pages.
     const timer = setTimeout(() => {
+      const isDismissed =
+        sessionStorage.getItem("aarunya_onload_dismissed") === "true";
+      if (
+        isLeadCaptured() ||
+        isDismissed ||
+        SUPPRESSED_ROUTES.includes(window.location.pathname)
+      ) {
+        return;
+      }
       setIsOpen(true);
     }, 8000);
 
     return () => clearTimeout(timer);
   }, [splashDone]);
+
+  // If a lead is captured anywhere else while this popup is pending/open, close it.
+  useEffect(() => onLeadCaptured(() => setIsOpen(false)), []);
 
   const handleClose = () => {
     sessionStorage.setItem("aarunya_onload_dismissed", "true");
@@ -89,30 +102,30 @@ const OnloadPopupForm = ({ splashDone = true }) => {
     if (!validateAll() || isSubmitting) return;
 
     setIsSubmitting(true);
+    setSubmitError("");
 
-    try {
-      // Push lead to Sell.do CRM with separate note identifier
-      await submitSellDoLead({
-        name: formData.name,
-        phone: formData.phone,
-        email: formData.email,
-        note: "Onload Popup Form Lead",
-      });
+    const result = await submitSellDoLead({
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email,
+      note: "Onload Popup Form Lead",
+    });
 
-      // Mark session and close modal
-      sessionStorage.setItem("aarunya_onload_dismissed", "true");
-      setIsOpen(false);
-
-      // Redirect to Thank You page
-      navigate("/thank-you");
-    } catch (err) {
-      console.error("Onload form submission error:", err);
-      sessionStorage.setItem("aarunya_onload_dismissed", "true");
-      setIsOpen(false);
-      navigate("/thank-you");
-    } finally {
+    if (!result.success) {
+      // Do NOT navigate to the thank-you page on failure — the visitor must
+      // know their details were not received.
+      setSubmitError(
+        "Sorry, we couldn't submit your details. Please try again or call us directly."
+      );
       setIsSubmitting(false);
+      return;
     }
+
+    // Success: mark session, close modal, go to Thank You page.
+    sessionStorage.setItem("aarunya_onload_dismissed", "true");
+    setIsOpen(false);
+    setIsSubmitting(false);
+    navigate("/thank-you");
   };
 
   if (!isOpen) return null;
@@ -199,11 +212,11 @@ const OnloadPopupForm = ({ splashDone = true }) => {
               </span>
               <input
                 type="tel"
-                maxLength={10}
+                inputMode="numeric"
                 value={formData.phone}
                 onBlur={() => handleBlur("phone")}
                 onChange={(e) => {
-                  const cleaned = e.target.value.replace(/\D/g, "");
+                  const cleaned = normalizePhoneInput(e.target.value);
                   setFormData((prev) => ({ ...prev, phone: cleaned }));
                   if (errors.phone) {
                     setErrors((prev) => ({ ...prev, phone: validatePhone(cleaned) }));
@@ -287,6 +300,13 @@ const OnloadPopupForm = ({ splashDone = true }) => {
               </p>
             )}
           </div>
+
+          {/* Submission error */}
+          {submitError && (
+            <p className="text-red-400 text-xs pl-1 flex items-center gap-1" role="alert">
+              <span>⚠</span> {submitError}
+            </p>
+          )}
 
           {/* Submit Button */}
           <div className="pt-1.5">

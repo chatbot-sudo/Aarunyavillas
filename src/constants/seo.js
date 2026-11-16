@@ -26,4 +26,10 @@ export const SEO = {
       "Check detailed construction specifications of 5BHK Triplex villas in Tukkuguda at AarunyaVillas — premium fittings, finishes and structural details.",
     h1: "Specifications Of 5BHK Triplex Villas In Tukkuguda",
   },
+  blog: {
+    title: "Blog | Luxury Villas In Tukkuguda | AarunyaVillas",
+    description:
+      "Read the AarunyaVillas blog — perspectives on nature-led living, villa design, wellness and luxury villas in Tukkuguda, Hyderabad.",
+    h1: "Blog — Luxury Villas In Tukkuguda",
+  },
 };

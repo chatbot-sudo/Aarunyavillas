@@ -1,24 +1,27 @@
 /**
- * Sell.do CRM Lead Submission Service
- * 
- * End-point URL: https://app.sell.do/api/leads/create
- * API Key: 61823efdad0619cff0675c8340249fa7
- * Sample URL: https://app.sell.do/api/leads/create?sell_do[form][lead][name]=testlead&sell_do[form][lead][email]=avinash.t@amur***ch.com&sell_do[form][lead][phone]=997***9900&api_key=61823efdad0619cff0675c8340249fa7&sell_do[form][note][content]=test&sell_do[campaign][srd]=$Srd
+ * Lead submission client.
+ *
+ * Posts lead details to our own server endpoint (/api/lead), which holds the
+ * Sell.do API key server-side and performs a single request to the CRM. This
+ * replaces the previous browser-side integration that (a) exposed the API key
+ * in client code, (b) created every lead twice (image beacon + fetch), and
+ * (c) always reported success because `no-cors` responses are opaque.
  */
 
-const SELL_DO_ENDPOINT = "https://app.sell.do/api/leads/create";
-const SELL_DO_API_KEY = "61823efdad0619cff0675c8340249fa7";
+import { markLeadCaptured } from "../utils/leadCapture";
+
+const LEAD_ENDPOINT = "/api/lead";
 
 /**
- * Submit lead to Sell.do CRM
- * 
+ * Submit a lead.
+ *
  * @param {Object} leadData
- * @param {string} leadData.name - Lead Full Name
- * @param {string} leadData.phone - Lead 10-digit Phone Number
- * @param {string} leadData.email - Lead Email Address
- * @param {string} [leadData.note] - Note / Content specifying form source or villa interest
- * @param {string} [leadData.srd] - Campaign SRD code (falls back to URL query parameter or empty)
- * @returns {Promise<{success: boolean, error?: any}>}
+ * @param {string} leadData.name  - Lead full name
+ * @param {string} leadData.phone - Lead 10-digit phone number
+ * @param {string} leadData.email - Lead email address
+ * @param {string} [leadData.note] - Note identifying the form source
+ * @param {string} [leadData.srd]  - Campaign SRD (falls back to URL query param)
+ * @returns {Promise<{success: boolean, error?: any}>} real result from the CRM
  */
 export const submitSellDoLead = async ({
   name,
@@ -28,70 +31,45 @@ export const submitSellDoLead = async ({
   srd = "",
 }) => {
   try {
-    // 1. Get campaign SRD from URL if not explicitly supplied
+    // Resolve campaign SRD from the URL if not supplied.
     let campaignSrd = srd;
     if (!campaignSrd && typeof window !== "undefined") {
       const urlParams = new URLSearchParams(window.location.search);
       campaignSrd = urlParams.get("srd") || urlParams.get("utm_campaign") || "";
     }
 
-    // 2. Prepare query parameters in exact format expected by Sell.do
-    const params = new URLSearchParams();
-    params.append("sell_do[form][lead][name]", (name || "").trim());
-    params.append("sell_do[form][lead][email]", (email || "").trim());
-    params.append("sell_do[form][lead][phone]", (phone || "").trim());
-    params.append("api_key", SELL_DO_API_KEY);
-    params.append("sell_do[form][note][content]", (note || "Website Lead").trim());
-    if (campaignSrd) {
-      params.append("sell_do[campaign][srd]", campaignSrd);
-    }
+    const response = await fetch(LEAD_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: (name || "").trim(),
+        phone: (phone || "").trim(),
+        email: (email || "").trim(),
+        note: (note || "Website Lead").trim(),
+        srd: campaignSrd,
+      }),
+    });
 
-    const fullUrl = `${SELL_DO_ENDPOINT}?${params.toString()}`;
-
-    // 3. Dispatch using multiple reliable channels:
-    // A) Image beacon: browser performs direct GET without CORS constraints
-    if (typeof window !== "undefined") {
-      try {
-        const beacon = new Image();
-        beacon.src = fullUrl;
-      } catch (e) {
-        console.warn("Sell.do Image beacon dispatch error:", e);
-      }
-    }
-
-    // B) Fetch POST with mode: 'no-cors' so client gets no CORS preflight halt
+    let data = {};
     try {
-      await fetch(fullUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-      });
-    } catch (postError) {
-      // C) Fallback Fetch GET if POST is rejected by client networking
-      try {
-        await fetch(fullUrl, {
-          method: "GET",
-          mode: "no-cors",
-        });
-      } catch (getError) {
-        console.warn("Sell.do fetch fallback error:", getError);
-      }
+      data = await response.json();
+    } catch {
+      /* non-JSON response — treat as failure below */
     }
 
-    // Persist verified info in localStorage
-    if (typeof window !== "undefined") {
-      localStorage.setItem("phoneVerified", "true");
-      if (phone) localStorage.setItem("userPhone", phone);
-      if (name) localStorage.setItem("userName", name);
-      if (email) localStorage.setItem("userEmail", email);
+    if (!response.ok || !data.success) {
+      return {
+        success: false,
+        error: (data && data.error) || `Request failed (${response.status})`,
+      };
     }
+
+    // Only on a confirmed success do we remember the visitor + broadcast it.
+    markLeadCaptured({ phone, name, email });
 
     return { success: true };
   } catch (error) {
-    console.error("Sell.do Lead Submission Failed:", error);
+    console.error("Lead submission failed:", error);
     return { success: false, error };
   }
 };
-

@@ -2,24 +2,26 @@ import { villaProfiles } from "../constants";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import PhoneVerificationPopup from "./PhoneVerificationPopup";
+import { isLeadCaptured, onLeadCaptured } from "../utils/leadCapture";
 
 const VillaCardSliderMobile = () => {
   const navigate = useNavigate();
-  const [isPhoneVerified, setIsPhoneVerified] = useState(false);
+  const [isPhoneVerified, setIsPhoneVerified] = useState(isLeadCaptured());
   const [showPhonePopup, setShowPhonePopup] = useState(false);
   const [pendingVilla, setPendingVilla] = useState(null);
 
-  // Check localStorage on mount
+  // Stay in sync with lead capture done in any other component/tab.
   useEffect(() => {
-    const verified = localStorage.getItem("phoneVerified");
-    if (verified === "true") {
-      setIsPhoneVerified(true);
-    }
+    const sync = () => setIsPhoneVerified(isLeadCaptured());
+    sync();
+    return onLeadCaptured(sync);
   }, []);
 
   const handleVillaClick = (villa) => {
     const villaId = villa.id;
 
+    // isPhoneVerified is kept in sync via the lead-captured broadcast, so a
+    // visitor who just submitted a form elsewhere is never re-prompted.
     if (!isPhoneVerified) {
       setPendingVilla(villa);
       setShowPhonePopup(true);
@@ -48,7 +50,7 @@ const VillaCardSliderMobile = () => {
             className="relative w-full h-80 overflow-hidden rounded-2xl shadow-lg cursor-pointer group active:scale-95 transition-transform duration-200"
           >
             <img
-              src={`/images/${villa.color}.jpg`}
+              src={villa.image}
               alt={`Villa ${villa.name} – 5BHK Triplex Villas For Sale In Tukkuguda – AarunyaVillas`}
               className="w-full h-full object-cover transition-transform duration-300 group-active:scale-110"
             />

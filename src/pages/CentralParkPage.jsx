@@ -156,7 +156,7 @@ const CentralParkPage = () => {
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&h=1080&fit=crop"
+            src="/images/renders/central-park.webp"
             alt="Central Park At AarunyaVillas – Gated Community Villas In Tukkuguda"
             className="w-full h-full object-cover opacity-100"
           />
@@ -276,7 +276,7 @@ const CentralParkPage = () => {
             </div>
             <div className="hidden md:block w-1/2 h-full relative">
               <img
-                src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=1200&h=1200&fit=crop"
+                src="/images/renders/central-park-lagoon.webp"
                 className="w-full h-full object-cover"
                 alt="Lagoon At Central Park – Gated Community Villas In Tukkuguda"
               />

@@ -2,22 +2,22 @@ import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useEnquiry } from "../context/EnquiryContext";
 import ProjectAccessModal from "./ProjectAccessModal";
+import { isLeadCaptured, onLeadCaptured } from "../utils/leadCapture";
 
 const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [expandedMenus, setExpandedMenus] = useState({});
-  const [isPhoneVerified, setIsPhoneVerified] = useState(false);
+  const [isPhoneVerified, setIsPhoneVerified] = useState(isLeadCaptured());
   const [showPhonePopup, setShowPhonePopup] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const { openEnquireModal } = useEnquiry();
 
-  // Check localStorage on mount
+  // Stay in sync with lead capture done in any other component/tab.
   useEffect(() => {
-    const verified = localStorage.getItem("phoneVerified");
-    if (verified === "true") {
-      setIsPhoneVerified(true);
-    }
+    const sync = () => setIsPhoneVerified(isLeadCaptured());
+    sync();
+    return onLeadCaptured(sync);
   }, []);
 
   const menuItems = [
@@ -35,18 +35,19 @@ const NavBar = () => {
           path: "/villa/the-aira",
         },
         {
-          label: "Aura",
-          id: "the-aura",
-          path: "/villa/the-aura",
-        },
-        {
           label: "Arna",
           id: "the-arna",
           path: "/villa/the-arna",
         },
+        {
+          label: "Aura",
+          id: "the-aura",
+          path: "/villa/the-aura",
+        },
       ],
     },
     { label: "Specifications", id: "specifications", path: "/specifications" },
+    { label: "Blog", id: "blog", path: "/blog" },
   ];
 
   const toggleSubmenu = (id) => {
@@ -57,6 +58,8 @@ const NavBar = () => {
   };
 
   const handleMenuClick = (item) => {
+    // isPhoneVerified is kept in sync via the lead-captured broadcast, so a
+    // visitor who just submitted a form elsewhere is never re-prompted.
     if (item.id === "plans" && !isPhoneVerified) {
       setShowPhonePopup(true);
       return;

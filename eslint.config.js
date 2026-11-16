@@ -30,4 +30,17 @@ export default [
       ],
     },
   },
+  {
+    // Node contexts (Vercel serverless functions + the Vite config), not the
+    // browser. Declared after the browser block so its globals win for these.
+    files: ['api/**/*.js', 'vite.config.js'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      globals: { ...globals.node, fetch: 'readonly' },
+      parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
+    },
+    rules: {
+      ...js.configs.recommended.rules,
+    },
+  },
 ]

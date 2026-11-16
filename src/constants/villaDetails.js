@@ -14,7 +14,7 @@ export const villaDetails = {
     price: "₹4.5 Cr onwards",
     
     hero: {
-      image: "/images/brown.jpg",
+      image: "/images/renders/arna.webp",
       video: "/videos/f1.mp4",
     },
 
@@ -145,7 +145,7 @@ export const villaDetails = {
     price: "₹3.8 Cr onwards",
     
     hero: {
-      image: "/images/red.jpg",
+      image: "/images/renders/aura.webp",
       video: "/videos/f2.mp4",
     },
 
@@ -276,7 +276,7 @@ export const villaDetails = {
     price: "₹2.7 Cr onwards",
     
     hero: {
-      image: "/images/blue.jpg",
+      image: "/images/renders/aira.webp",
       video: "/videos/f6.mp4",
     },
 
@@ -365,9 +365,9 @@ export const villaDetails = {
         features: ["Living Room", "Dining Area", "Modern Kitchen", "Master Suite", "2 Guest Rooms", "Study Area", "3 Bathrooms", "Balconies", "Utility"],
         sqft: "5,650 sq.ft",
         images: [
-          { label: "Ground Floor", image: "/2d floor plans/5K east facting B-01.png" },
-          { label: "First Floor", image: "/2d floor plans/5K east facting B-02.png" },
-          { label: "Second Floor", image: "/2d floor plans/5K east facting B-03.png" },
+          { label: "Ground Floor", image: "/2d floor plans/5K east style B-01.png" },
+          { label: "First Floor", image: "/2d floor plans/5K east style B-02.png" },
+          { label: "Second Floor", image: "/2d floor plans/5K east style B-03.png" },
         ],
         description: "East facing plan with alternate layout optimizing morning sunlight"
       },
@@ -389,9 +389,9 @@ export const villaDetails = {
         features: ["Open Living Area", "Gourmet Kitchen", "Master Bedroom with Walk-in", "2 Bedrooms", "Flex Space", "3.5 Bathrooms", "Private Terrace", "Utility"],
         sqft: "5,650 sq.ft",
         images: [
-          { label: "Ground Floor", image: "/2d floor plans/5K west facting B-01.png" },
-          { label: "First Floor", image: "/2d floor plans/5K west facting B-02.png" },
-          { label: "Second Floor", image: "/2d floor plans/5K west facting B-03.png" },
+          { label: "Ground Floor", image: "/2d floor plans/5K west style B-01.png" },
+          { label: "First Floor", image: "/2d floor plans/5K west style B-02.png" },
+          { label: "Second Floor", image: "/2d floor plans/5K west style B-03.png" },
         ],
         description: "West facing plan with alternate layout maximizing evening light"
       },

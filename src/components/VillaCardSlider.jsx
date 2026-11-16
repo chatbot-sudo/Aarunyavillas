@@ -5,20 +5,20 @@ import { useRef, useState, useEffect } from "react";
 import { useMediaQuery } from "react-responsive";
 import { useNavigate } from "react-router-dom";
 import ProjectAccessModal from "./ProjectAccessModal";
+import { isLeadCaptured, onLeadCaptured } from "../utils/leadCapture";
 
 const VillaCardSlider = () => {
   const sliderRef = useRef();
   const navigate = useNavigate();
-  const [isPhoneVerified, setIsPhoneVerified] = useState(false);
+  const [isPhoneVerified, setIsPhoneVerified] = useState(isLeadCaptured());
   const [showPhonePopup, setShowPhonePopup] = useState(false);
   const [pendingVilla, setPendingVilla] = useState(null);
 
-  // Check localStorage on mount
+  // Stay in sync with lead capture done in any other component/tab.
   useEffect(() => {
-    const verified = localStorage.getItem("phoneVerified");
-    if (verified === "true") {
-      setIsPhoneVerified(true);
-    }
+    const sync = () => setIsPhoneVerified(isLeadCaptured());
+    sync();
+    return onLeadCaptured(sync);
   }, []);
 
   const isTablet = useMediaQuery({
@@ -28,6 +28,8 @@ const VillaCardSlider = () => {
   const handleVillaClick = (villa) => {
     const villaId = villa.id;
 
+    // isPhoneVerified is kept in sync via the lead-captured broadcast, so a
+    // visitor who just submitted a form elsewhere is never re-prompted.
     if (!isPhoneVerified) {
       setPendingVilla(villa);
       setShowPhonePopup(true);
@@ -116,7 +118,7 @@ const VillaCardSlider = () => {
               </div>
 
               <img
-                src={`/images/${villa.color}.jpg`}
+                src={villa.image}
                 alt={`Villa ${villa.name} – 5BHK Triplex Villas For Sale In Tukkuguda – AarunyaVillas`}
                 className="drinks transition-transform duration-300 group-hover:scale-110"
               />

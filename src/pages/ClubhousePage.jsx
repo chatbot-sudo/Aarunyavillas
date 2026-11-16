@@ -78,7 +78,7 @@ const ClubhousePage = () => {
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&h=1080&fit=crop"
+            src="/images/renders/clubhouse.webp"
             alt="Clubhouse At AarunyaVillas – 5BHK Triplex Villas In Tukkuguda"
             className="w-full h-full object-cover opacity-60"
           />
