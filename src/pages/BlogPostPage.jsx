@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -9,6 +9,8 @@ import useSeo from "../hooks/useSeo";
 import { useEnquiry } from "../context/EnquiryContext";
 import { getPostBySlug, getSortedPosts } from "../constants/blog";
 import { PostMeta } from "./BlogPage";
+import ProjectAccessModal from "../components/ProjectAccessModal";
+import { getVillaById } from "../constants/villaDetails";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,7 +19,7 @@ const PARAGRAPH_CLASS =
 const LEAD_PARAGRAPH_CLASS =
   "font-paragraph text-dark-brown text-lg md:text-2xl leading-[1.6] mb-8";
 
-const Paragraph = ({ parts, className = PARAGRAPH_CLASS }) => (
+const Paragraph = ({ parts, className = PARAGRAPH_CLASS, onVillaLink }) => (
   <p className={className}>
     {parts.map((part, i) =>
       typeof part === "string" ? (
@@ -26,6 +28,7 @@ const Paragraph = ({ parts, className = PARAGRAPH_CLASS }) => (
         <Link
           key={i}
           to={part.to}
+          onClick={(e) => onVillaLink?.(e, part.to)}
           className="text-dark-brown font-semibold underline decoration-light-brown decoration-2 underline-offset-4 hover:text-mid-brown transition-colors"
         >
           {part.text}
@@ -38,8 +41,18 @@ const Paragraph = ({ parts, className = PARAGRAPH_CLASS }) => (
 const BlogPostPage = () => {
   const { slug } = useParams();
   const post = getPostBySlug(slug);
-  const { openEnquireModal } = useEnquiry();
+  const { isVerified } = useEnquiry();
   const containerRef = useRef(null);
+  const [pendingVillaId, setPendingVillaId] = useState(null);
+
+  // Villa pages are gated site-wide (home cards, Plans menu, site scan):
+  // visitors who haven't submitted the access form see it first.
+  const handleVillaLink = (e, to) => {
+    const match = /^\/villa\/([^/?#]+)/.exec(to);
+    if (!match || isVerified) return;
+    e.preventDefault();
+    setPendingVillaId(match[1]);
+  };
 
   useSeo(post ? post.seo : {});
 
@@ -80,6 +93,24 @@ const BlogPostPage = () => {
 
       <article>
         {/* Hero */}
+        {post.coverHasText ? (
+          <header className="bg-[#1f3810] w-full px-5 md:px-12 lg:px-20 pt-32 md:pt-40 pb-10 md:pb-14">
+            <div className="max-w-5xl mx-auto">
+              <Link
+                to="/blog"
+                className="post-hero-reveal inline-flex items-center gap-2 text-white/80 hover:text-white text-xs md:text-sm uppercase tracking-[0.3em] font-paragraph mb-6"
+              >
+                ← All articles
+              </Link>
+              <h1 className="post-hero-reveal text-3xl sm:text-4xl md:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-6">
+                {post.title}
+              </h1>
+              <div className="post-hero-reveal">
+                <PostMeta post={post} light />
+              </div>
+            </div>
+          </header>
+        ) : (
         <header className="relative w-full min-h-[70vh] md:min-h-[85vh] flex items-end overflow-hidden">
           <img
             src={post.cover}
@@ -104,6 +135,15 @@ const BlogPostPage = () => {
             </div>
           </div>
         </header>
+        )}
+
+        {post.coverHasText && (
+          <div className="bg-[linear-gradient(#1f3810_50%,transparent_50%)] px-5 md:px-12 lg:px-20">
+            <figure className="post-hero-reveal max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-2xl">
+              <img src={post.cover} alt={post.coverAlt} className="w-full h-auto block" />
+            </figure>
+          </div>
+        )}
 
         {/* Body */}
         <div className="px-5 md:px-12 lg:px-20 py-14 md:py-20">
@@ -113,6 +153,7 @@ const BlogPostPage = () => {
                 <Paragraph
                   key={i}
                   parts={parts}
+                  onVillaLink={handleVillaLink}
                   className={i === 0 ? LEAD_PARAGRAPH_CLASS : PARAGRAPH_CLASS}
                 />
               ))}
@@ -134,7 +175,7 @@ const BlogPostPage = () => {
                   </figure>
                 )}
                 {section.paragraphs.map((parts, i) => (
-                  <Paragraph key={i} parts={parts} />
+                  <Paragraph key={i} parts={parts} onVillaLink={handleVillaLink} />
                 ))}
               </section>
             ))}
@@ -147,23 +188,6 @@ const BlogPostPage = () => {
               </blockquote>
             )}
 
-            {/* CTA */}
-            <div className="post-section mt-16 md:mt-20 rounded-2xl bg-[#1f3810] text-white p-8 md:p-12 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
-              <div className="flex-1">
-                <h2 className="text-2xl md:text-3xl font-bold mb-3">Experience Aarunya in person</h2>
-                <p className="font-paragraph text-white/75 leading-relaxed">
-                  Walk through Aira, Arna and Aura, and see how nature-led living
-                  feels at Tukkuguda.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => openEnquireModal?.()}
-                className="shrink-0 rounded-full bg-light-brown text-[#14260b] font-bold uppercase tracking-[0.15em] text-sm px-7 py-4 hover:bg-milk-yellow transition-colors cursor-pointer"
-              >
-                Book a site visit
-              </button>
-            </div>
           </div>
         </div>
       </article>
@@ -181,7 +205,7 @@ const BlogPostPage = () => {
                   to={`/blog/${p.slug}`}
                   className="group rounded-2xl overflow-hidden bg-white border border-dark-brown/10 shadow-md hover:shadow-xl transition-shadow"
                 >
-                  <img src={p.cover} alt={p.coverAlt} loading="lazy" className="w-full aspect-[16/10] object-cover" />
+                  <img src={p.cover} alt={p.coverAlt} loading="lazy" className="w-full aspect-[16/9] object-cover" />
                   <div className="p-6">
                     <h3 className="text-lg font-bold text-dark-brown leading-snug">{p.title}</h3>
                   </div>
@@ -191,6 +215,15 @@ const BlogPostPage = () => {
           </div>
         </section>
       )}
+
+      <ProjectAccessModal
+        isOpen={Boolean(pendingVillaId)}
+        onClose={() => setPendingVillaId(null)}
+        pendingVillaId={pendingVillaId}
+        villaName={getVillaById(pendingVillaId)?.name || ""}
+        title="Exclusive Access"
+        subtitle="Please enter your name, phone number, and email to view villa details."
+      />
 
       <LocationFooterSection />
     </div>

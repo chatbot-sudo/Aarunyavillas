@@ -20,9 +20,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const apiKey = process.env.SELL_DO_API_KEY;
+  // Accept both spellings: .env.local and the Vercel project were set up with
+  // SELLDO_API_KEY, while .env.example documents SELL_DO_API_KEY.
+  const apiKey = process.env.SELL_DO_API_KEY || process.env.SELLDO_API_KEY;
   if (!apiKey) {
-    console.error("SELL_DO_API_KEY is not configured");
+    console.error("SELL_DO_API_KEY / SELLDO_API_KEY is not configured");
     return res.status(500).json({ error: "Lead service is not configured" });
   }
 

@@ -15,7 +15,7 @@ export const blogPosts = [
     date: "2026-08-01",
     author: "Team Aarunya",
     category: "Lifestyle",
-    cover: "/images/blue.jpg",
+    cover: "/images/renders/aira.webp",
     coverAlt: "Aira villa at AarunyaVillas – Luxury Villas In Tukkuguda",
     seo: {
       title: "Luxury Is About How You Live | Luxury Villas In Tukkuguda | AarunyaVillas",
@@ -59,7 +59,7 @@ export const blogPosts = [
       {
         heading: "Energy-Centric Villas",
         image: {
-          src: "/images/houselight.png",
+          src: "/images/renders/double-height.webp",
           alt: "Double-height courtyard inside an Aarunya villa – Energy-Centric Villas In Tukkuguda",
         },
         paragraphs: [
@@ -87,7 +87,7 @@ export const blogPosts = [
       {
         heading: "Wellness Is Becoming a Way of Living.",
         image: {
-          src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&h=1080&fit=crop",
+          src: "/images/renders/clubhouse.webp",
           alt: "Club Aarunya, the 50,000 sq. ft. clubhouse at AarunyaVillas, Tukkuguda",
         },
         paragraphs: [
@@ -107,7 +107,7 @@ export const blogPosts = [
       {
         heading: "Nature Is a Necessity.",
         image: {
-          src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&h=1080&fit=crop",
+          src: "/images/renders/central-park.webp",
           alt: "4-acre biophilic park at AarunyaVillas – Upcoming Villas In Tukkuguda",
         },
         paragraphs: [
@@ -152,6 +152,117 @@ export const blogPosts = [
       },
     ],
     closing: "Because the future of luxury isn't about owning more. It's about living better.",
+  },
+  {
+    slug: "sunrise-facing-villas-light-vastu-energy",
+    title: "Sunrise-Facing Villas: The Light, Vastu and Energy Case",
+    excerpt:
+      "East-facing villas catch the morning sun first. We look at what that choice does for light, heat and energy use, and what Vastu has to say about it, keeping evidence and tradition apart.",
+    date: "2026-11-09",
+    author: "Team Aarunya",
+    category: "Design & Vastu",
+    cover: "/images/blog/sunrise-facing-villas-cover.webp",
+    coverAlt: "Woman enjoying the morning sun on the balcony of an east-facing villa – Sunrise-Facing Villas In Tukkuguda",
+    // Cover artwork already carries the title, so the post page shows it
+    // uncropped below a plain header instead of overlaying the H1 on it.
+    coverHasText: true,
+    seo: {
+      title: "Sunrise-Facing Villas: Light, Vastu & Energy | 5BHK Triplex Villas In Tukkuguda | AarunyaVillas",
+      description:
+        "Why east-facing villas matter: morning sunlight benefits, cooler heat gain, cross-ventilation and Vastu for east-facing homes — explained for 5BHK triplex villas in Tukkuguda.",
+    },
+    intro: [
+      [
+        "The sun rises in the east. Sunrise-facing villas are planned around that fact. We looked at what the choice does for light, heat and energy use, and what Vastu has to say about it. Some of it is evidence. Some of it is tradition. We have kept the two apart.",
+      ],
+      [
+        "An east-facing villa has its entrance and front rooms toward the east, so the morning sun reaches that side first. The sun does not rise at one fixed point. It rises a little north of east in summer and a little south of east in winter. That is why we check the direction on the drawings rather than assume it.",
+      ],
+      [
+        "If you are weighing an east plan against a west one, this is the thinking behind the choice. The same thinking applies to ",
+        { text: "4 and 5BHK triplex villas in Tukkuguda", to: "/" },
+        ". A triplex has three floors, so orientation decides how the morning light reaches each one.",
+      ],
+    ],
+    sections: [
+      {
+        heading: "Morning Sunlight Benefits",
+        image: {
+          src: "/images/renders/living.webp",
+          alt: "Sunlit living room in an Aarunya villa – Natural Light In Homes",
+        },
+        paragraphs: [
+          [
+            "Morning sun comes in low and is gentler than the sun at noon. East-facing villas catch it first, which is good news for natural light in homes at the start of the day.",
+          ],
+          [
+            "Light is one of the main cues that keeps the body clock in step with the solar day, and Harvard Health has long advised bright light during the day to help you sleep at night. A study of 109 office workers found that strong morning light, from daylight or lamps, went with better sleep and mood. A recent study in BMC Public Health linked more morning sun to a better-aligned body clock.",
+          ],
+          [
+            "Both studies are observational. They show a link, not a cause. Even so, a bright, east-facing living room is a pleasant place to have your first coffee.",
+          ],
+        ],
+      },
+      {
+        heading: "Heat, Energy and Fresh Air",
+        image: {
+          src: "/images/renders/villa-street.webp",
+          alt: "Shaded villa facades along a tree-lined street at AarunyaVillas, Tukkuguda",
+        },
+        paragraphs: [
+          [
+            "East sun arrives early, when the air is still cool. Guidance for Indian homes puts the west side first on the list for shading, which makes the east the easier side to live with.",
+          ],
+          [
+            "India’s residential energy code, the Eco-Niwas Samhita, limits heat gain through walls and windows. The limit is 15 W/m² in the composite, hot-dry and warm-humid zones. Orientation is one way to get there. Shading, glass and wall design are the others. The code also asks for enough clear glass and enough openable windows, so daylight and fresh air are part of the standard, not an extra. Energy-efficient villas use all of these together.",
+          ],
+          [
+            "Cross-ventilation adds to this. Openings on two walls let the morning air move through a room. Orientation, shading and cross-ventilation are the low-cost tools that guidance for Indian homes keeps returning to. Chajjas, fins and verandahs are old ideas that still work, and they sit well with a sunrise-facing plan.",
+          ],
+        ],
+      },
+      {
+        heading: "Vastu for East-Facing Homes",
+        image: {
+          src: "/images/renders/double-height.webp",
+          alt: "Double-height central courtyard in an Aarunya villa – Vastu-Planned Villas In Tukkuguda",
+        },
+        paragraphs: [
+          [
+            "Vastu Shastra is a traditional Indian system of architecture. It is a belief system, not a scientific finding. We are describing it, not offering it as science.",
+          ],
+          [
+            "In Vastu, the east belongs to Surya, the sun. It stands for new beginnings, health and clarity. The northeast, called Ishanya, is held as the most sacred corner and is often kept for the pooja room. The main entrance matters most. Tradition places it toward the northeast end of the east wall. Tradition also places the living room toward the east or northeast, where the morning light arrives first, and suggests a study desk that faces east or north. Many people follow these ideas as part of how they live, and that is a fair reason to follow them.",
+          ],
+          [
+            "Vastu also speaks of the Brahmasthan, the central point of a home, which the tradition ties to the flow of light and air through the house.",
+          ],
+          [
+            "There is a pleasant overlap too. A window guide for Indian homes points out that Vastu and sun-path advice agree on larger openings to the east and northeast, and smaller ones to the west.",
+          ],
+        ],
+      },
+      {
+        heading: "Why Sunrise-Facing Villas Are Worth Planning Around",
+        paragraphs: [
+          [
+            "Sunrise-facing villas start the day well. East-facing villas catch the morning light first, and morning sunlight benefits such as better sleep and mood show up as links in studies. East sun also arrives when the air is cool, and it works well with the shading and cross-ventilation that energy-efficient villas rely on. Vastu adds a traditional layer of meaning, and we have kept it separate from the evidence.",
+          ],
+          [
+            "Luxury 5BHK triplex villas in Tukkuguda are easy to describe in square feet. We would rather describe the first hour of the day. Aarunya Villas offers ",
+            { text: "5BHK triplex premium villas in Tukkuguda", to: "/" },
+            ", inside the Greenrich Highlands township.",
+          ],
+          [
+            "Our gated community 5BHK triplex villas in Tukkuguda come in ",
+            { text: "east and west plans", to: "/villa/the-aira" },
+            ", follow Vastu principles and are planned around the Brahmasthan with ventilation in mind. Our line, “From Sunrise to Twilight, Every Moment Is a Delight,” starts with the morning. If you are looking at ",
+            { text: "Tukkuguda 5BHK triplex villas for sale", to: "/" },
+            ", schedule a visit one morning and see how the light arrives.",
+          ],
+        ],
+      },
+    ],
   },
 ];
 
