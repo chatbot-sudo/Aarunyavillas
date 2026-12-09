@@ -39,11 +39,9 @@ const villaProfiles = [
 
 // Key Amenities & Features
 const projectHighlights = [
-  { label: "Total Acres", amount: "45" },
-  { label: "Total Villas", amount: "322" },
+  { label: "Energy Centric Villas", amount: "4 & 5 BHK" },
   { label: "Plot Sizes", amount: "383-720 sq.yds" },
   { label: "Building Area", amount: "5,650-7,150 sq.ft" },
-  { label: "Club Aarunya", amount: "50,000 sq.ft" },
 ];
 
 // Resident Testimonial cards

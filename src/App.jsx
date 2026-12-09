@@ -15,9 +15,9 @@ import LocationFooterSection from "./sections/LocationFooterSection";
 import { useMediaQuery } from "react-responsive";
 import VillaDetail from "./pages/VillaDetail";
 import ClubhousePage from "./pages/ClubhousePage";
-import ClubAmenitiesSection from "./sections/ClubAmenitiesSection";
+// import ClubAmenitiesSection from "./sections/ClubAmenitiesSection"; // hidden on home for now
 import CentralParkPage from "./pages/CentralParkPage";
-import CentralParkSection from "./sections/CentralParkSection";
+// import CentralParkSection from "./sections/CentralParkSection"; // hidden on home for now
 import SiteScanPage from "./pages/SiteScanPage";
 import SpecificationsPage from "./pages/SpecificationsPage";
 import SpecificationsTeaserSection from "./sections/SpecificationsTeaserSection";
@@ -68,8 +68,7 @@ const HomePage = () => {
             <AarunyaVisionSection />
             <VillaShowcaseSection />
 
-            <ClubAmenitiesSection />
-            <CentralParkSection />
+            {/* Hidden for now: <ClubAmenitiesSection /> <CentralParkSection /> */}
             <SpecificationsTeaserSection />
 
             <div>
@@ -87,8 +86,7 @@ const HomePage = () => {
           <GrandEntrySection />
           <AarunyaVisionSection />
           <VillaShowcaseMobileSection />
-          <ClubAmenitiesSection />
-          <CentralParkSection />
+          {/* Hidden for now: <ClubAmenitiesSection /> <CentralParkSection /> */}
           <SpecificationsTeaserSection />
           <div>
             <LifestyleBenefitsSection />
