@@ -57,6 +57,19 @@ export default async function handler(req, res) {
       console.error("Sell.do rejected lead", upstream.status, text.slice(0, 500));
       return res.status(502).json({ error: "CRM rejected the lead" });
     }
+    // Sell.do answers 200 even when it refuses a lead, listing problems in
+    // `error`, so read the body before reporting success.
+    const data = await upstream.json().catch(() => null);
+    const errors = Array.isArray(data?.error) ? data.error : data?.error ? [data.error] : [];
+    if (!data?.sell_do_lead_id || errors.length) {
+      console.error("Sell.do did not create the lead", JSON.stringify(errors).slice(0, 500));
+      return res.status(502).json({ error: "CRM rejected the lead" });
+    }
+    console.log(
+      "Sell.do lead",
+      data.sell_do_lead_id,
+      data.selldo_lead_details?.lead_already_exists ? "(existing lead, new enquiry added)" : "(new lead)"
+    );
     return res.status(200).json({ success: true });
   } catch (error) {
     console.error("Sell.do request failed", error);
