@@ -2,14 +2,20 @@ import { createContext, useContext, useState, useCallback } from "react";
 
 const EnquiryContext = createContext(null);
 
+const VERIFIED_KEY = "phoneVerified";
+
+const readVerified = () => {
+  try {
+    return localStorage.getItem(VERIFIED_KEY) === "true";
+  } catch {
+    return false;
+  }
+};
+
 export const EnquiryProvider = ({ children }) => {
   const [isEnquireModalOpen, setIsEnquireModalOpen] = useState(false);
-  const [projectAccessState, setProjectAccessState] = useState({
-    isOpen: false,
-    villaId: null,
-    villaName: "",
-    onSuccess: null,
-  });
+  // Shared across every lead form / gate so a submission anywhere unlocks everywhere.
+  const [isVerified, setIsVerified] = useState(readVerified);
 
   const openEnquireModal = useCallback(() => {
     setIsEnquireModalOpen(true);
@@ -19,20 +25,13 @@ export const EnquiryProvider = ({ children }) => {
     setIsEnquireModalOpen(false);
   }, []);
 
-  const openProjectAccessModal = useCallback(({ villaId = null, villaName = "", onSuccess = null } = {}) => {
-    setProjectAccessState({
-      isOpen: true,
-      villaId,
-      villaName,
-      onSuccess,
-    });
-  }, []);
-
-  const closeProjectAccessModal = useCallback(() => {
-    setProjectAccessState((prev) => ({
-      ...prev,
-      isOpen: false,
-    }));
+  const markVerified = useCallback(() => {
+    try {
+      localStorage.setItem(VERIFIED_KEY, "true");
+    } catch {
+      // Storage unavailable (private mode etc.) — in-memory state still applies.
+    }
+    setIsVerified(true);
   }, []);
 
   return (
@@ -41,9 +40,8 @@ export const EnquiryProvider = ({ children }) => {
         isEnquireModalOpen,
         openEnquireModal,
         closeEnquireModal,
-        projectAccessState,
-        openProjectAccessModal,
-        closeProjectAccessModal,
+        isVerified,
+        markVerified,
       }}
     >
       {children}
@@ -58,4 +56,3 @@ export const useEnquiry = () => {
   }
   return context;
 };
-

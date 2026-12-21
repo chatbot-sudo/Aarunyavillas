@@ -16,10 +16,9 @@ const ProjectHighlightsSection = () => {
   const userInteractingRef = useRef(false);
   const resumeTimerRef = useRef(null);
   const premiumAmenities = [
-    "45 Acres of Total Area",
+    "4 & 5 BHK Energy Centric Villas",
     "Plot Sizes from 383-720 sq.yds",
     "5650-7150 sft Built-up Area",
-    "Club Aarunya - 50,000 sq.ft",
     "50 ft Spine Road | 40 ft Avenue Roads",
     "4 Car Parkings",
     "Biophilic Community",
@@ -200,7 +199,7 @@ const ProjectHighlightsSection = () => {
         </div>
       ) : (
         <img
-          src="/images/big-img.png"
+          src="/images/renders/highlight-villa.webp"
           alt="Luxury 5BHK Triplex Villa Exterior In Tukkuguda"
           className="big-img"
         />

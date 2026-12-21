@@ -173,18 +173,38 @@ const VillaDetail = () => {
     });
 
     // Floor Plans Slide In
-    gsap.from(".floor-plan-item", {
-      x: -100,
-      opacity: 0,
-      stagger: 0.3,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".floor-plans-section",
-        start: "top bottom", 
-        end: "bottom 40%",
-        scrub: 1
-      }
-    });
+    // Play once when the section enters view. A scroll-scrubbed version left
+    // the plan panel half-faded and shifted left (overlapping the layout list)
+    // while the section was on screen.
+    // Uses IntersectionObserver rather than ScrollTrigger: the pinned features
+    // section above shifts ScrollTrigger's computed positions, which made this
+    // reveal fire ~1,200px late.
+    const floorSection = containerRef.current?.querySelector(".floor-plans-section");
+    const floorItems = containerRef.current
+      ? [...containerRef.current.querySelectorAll(".floor-plan-item")]
+      : [];
+    let floorObserver;
+    if (floorSection && floorItems.length) {
+      gsap.set(floorItems, { x: -40, opacity: 0 });
+      floorObserver = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          gsap.to(floorItems, {
+            x: 0,
+            opacity: 1,
+            stagger: 0.15,
+            duration: 0.8,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+          });
+          floorObserver.disconnect();
+        },
+        { threshold: 0.15 }
+      );
+      floorObserver.observe(floorSection);
+    }
+
+    return () => floorObserver?.disconnect();
 
   }, { scope: containerRef, dependencies: [villa, isTablet] });
 
@@ -235,7 +255,7 @@ const VillaDetail = () => {
 
           {isMenuOpen && (
             <div className="absolute top-full right-0 mt-2 w-56 bg-dark-brown/95 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden shadow-2xl animate-fade-in flex flex-col">
-              {['the-aira', 'the-aura', 'the-arna'].map((id) => {
+              {['the-aira', 'the-arna', 'the-aura'].map((id) => {
                 const v = villaDetails[id];
                 return (
                   <button
@@ -589,8 +609,8 @@ const VillaDetail = () => {
           <div className="grid md:grid-cols-3 gap-px bg-dark-brown/10 border border-dark-brown/10">
             {[
               { id: "the-aira", name: "AIRA" },
-              { id: "the-aura", name: "AURA" },
               { id: "the-arna", name: "ARNA" },
+              { id: "the-aura", name: "AURA" },
             ].map(({ id, name }) => {
               const v = villaDetails[id];
               const isActive = id === villaId;

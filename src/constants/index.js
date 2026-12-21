@@ -9,38 +9,39 @@ const villaProfiles = [
     id: "the-aira",
     name: "Aira",
     color: "blue",
+    image: "/images/renders/aira.webp",
     rotation: "md:rotate-[-8deg] rotate-0",
     sqft: "5,650 sq.ft",
     description:
       "A noble beginning, inspired by the essence of wind & water. Fresh energy and the start of a meaningful journey.",
   },
   {
-    id: "the-aura",
-    name: "Aura",
-    color: "red",
-    rotation: "md:rotate-[8deg] rotate-0",
-    sqft: "6,600 sq.ft",
-    description:
-      "The energy that surrounds you. A stage where presence alone defines everything, elevating the space around you effortlessly.",
-  },
-  {
     id: "the-arna",
     name: "Arna",
     color: "brown",
-    rotation: "md:rotate-[-8deg] rotate-0",
+    image: "/images/renders/arna.webp",
+    rotation: "md:rotate-[8deg] rotate-0",
     sqft: "7,150 sq.ft",
     description:
       "Rooted in strength and stability, like a mountain. A home that reflects your personality and stands as a testament to your achievements.",
+  },
+  {
+    id: "the-aura",
+    name: "Aura",
+    color: "red",
+    image: "/images/renders/aura.webp",
+    rotation: "md:rotate-[-8deg] rotate-0",
+    sqft: "6,600 sq.ft",
+    description:
+      "The energy that surrounds you. A stage where presence alone defines everything, elevating the space around you effortlessly.",
   },
 ];
 
 // Key Amenities & Features
 const projectHighlights = [
-  { label: "Total Acres", amount: "45" },
-  { label: "Total Villas", amount: "322" },
+  { label: "Energy Centric Villas", amount: "4 & 5 BHK" },
   { label: "Plot Sizes", amount: "383-720 sq.yds" },
   { label: "Building Area", amount: "5,650-7,150 sq.ft" },
-  { label: "Club Aarunya", amount: "50,000 sq.ft" },
 ];
 
 // Resident Testimonial cards

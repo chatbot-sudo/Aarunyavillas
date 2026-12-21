@@ -68,6 +68,7 @@ const LocationFooterSection = () => {
             Reserved
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 md:gap-7">
+            <Link to="/blog" className="hover:underline hover:text-white transition-colors cursor-pointer">Blog</Link>
             <Link to="/privacy-policy" className="hover:underline hover:text-white transition-colors cursor-pointer">Privacy Policy</Link>
             <a href="#" className="hover:underline hover:text-white transition-colors cursor-pointer">Terms & Conditions</a>
           </div>

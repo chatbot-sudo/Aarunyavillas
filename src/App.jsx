@@ -15,14 +15,16 @@ import LocationFooterSection from "./sections/LocationFooterSection";
 import { useMediaQuery } from "react-responsive";
 import VillaDetail from "./pages/VillaDetail";
 import ClubhousePage from "./pages/ClubhousePage";
-import ClubAmenitiesSection from "./sections/ClubAmenitiesSection";
+// import ClubAmenitiesSection from "./sections/ClubAmenitiesSection"; // hidden on home for now
 import CentralParkPage from "./pages/CentralParkPage";
-import CentralParkSection from "./sections/CentralParkSection";
+// import CentralParkSection from "./sections/CentralParkSection"; // hidden on home for now
 import SiteScanPage from "./pages/SiteScanPage";
 import SpecificationsPage from "./pages/SpecificationsPage";
 import SpecificationsTeaserSection from "./sections/SpecificationsTeaserSection";
 import ThankYouPage from "./pages/ThankYouPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import BlogPage from "./pages/BlogPage";
+import BlogPostPage from "./pages/BlogPostPage";
 import InteractiveLightCursor from "./components/InteractiveLightCursor";
 import SplashScreen from "./components/SplashScreen";
 import OnloadPopupForm from "./components/OnloadPopupForm";
@@ -66,8 +68,7 @@ const HomePage = () => {
             <AarunyaVisionSection />
             <VillaShowcaseSection />
 
-            <ClubAmenitiesSection />
-            <CentralParkSection />
+            {/* Hidden for now: <ClubAmenitiesSection /> <CentralParkSection /> */}
             <SpecificationsTeaserSection />
 
             <div>
@@ -85,8 +86,7 @@ const HomePage = () => {
           <GrandEntrySection />
           <AarunyaVisionSection />
           <VillaShowcaseMobileSection />
-          <ClubAmenitiesSection />
-          <CentralParkSection />
+          {/* Hidden for now: <ClubAmenitiesSection /> <CentralParkSection /> */}
           <SpecificationsTeaserSection />
           <div>
             <LifestyleBenefitsSection />
@@ -120,6 +120,8 @@ const App = () => {
           <Route path="/specifications" element={<SpecificationsPage />} />
           <Route path="/thank-you" element={<ThankYouPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
         </Routes>
         <Analytics />
       </Router>
