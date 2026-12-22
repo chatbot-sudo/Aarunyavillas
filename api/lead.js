@@ -46,6 +46,53 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Invalid lead details" });
   }
 
+  // Both CRMs get the lead in parallel. The Mintage webhook never fails the
+  // request; Sell.do's result decides what the visitor sees.
+  const [sellDo] = await Promise.all([
+    sendToSellDo({ name, email, phone, note, srd, apiKey }),
+    sendToMintageCrm({ name, email, phone, note }),
+  ]);
+  return res.status(sellDo.status).json(sellDo.body);
+}
+
+/**
+ * Mintage CRM webhook. The full URL (with clientId and token) lives in the
+ * MINTAGE_CRM_WEBHOOK_URL env var so the token stays out of the repo; the
+ * source is always forced to "mintage-website".
+ */
+async function sendToMintageCrm({ name, email, phone, note }) {
+  const base = process.env.MINTAGE_CRM_WEBHOOK_URL;
+  if (!base) {
+    console.warn("MINTAGE_CRM_WEBHOOK_URL is not configured; skipping Mintage CRM");
+    return;
+  }
+  try {
+    const url = new URL(base);
+    url.searchParams.set("source", "mintage-website");
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        email,
+        phone,
+        countryCode: "+91",
+        message: note,
+        source: "mintage-website",
+        consent: true,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) {
+      const text = await response.text().catch(() => "");
+      console.error("Mintage CRM webhook rejected lead", response.status, text.slice(0, 300));
+    }
+  } catch (error) {
+    console.error("Mintage CRM webhook failed", error?.message || error);
+  }
+}
+
+async function sendToSellDo({ name, email, phone, note, srd, apiKey }) {
   const params = new URLSearchParams();
   params.append("sell_do[form][lead][name]", name);
   params.append("sell_do[form][lead][email]", email);
@@ -53,6 +100,7 @@ export default async function handler(req, res) {
   params.append("sell_do[form][note][content]", note);
   if (srd) params.append("sell_do[campaign][srd]", srd);
   params.append("api_key", apiKey);
+  const reply = (status, body) => ({ status, body });
 
   try {
     const upstream = await fetch(`${SELL_DO_ENDPOINT}?${params.toString()}`, {
@@ -62,7 +110,7 @@ export default async function handler(req, res) {
     if (!upstream.ok) {
       const text = await upstream.text().catch(() => "");
       console.error("Sell.do rejected lead", upstream.status, text.slice(0, 500));
-      return res.status(502).json({ error: "CRM rejected the lead" });
+      return reply(502, { error: "CRM rejected the lead" });
     }
     // Sell.do answers 200 even when it refuses a lead, so read the body. A
     // lead id means it was saved; `error` can then hold only warnings such as
@@ -71,7 +119,7 @@ export default async function handler(req, res) {
     const errors = Array.isArray(data?.error) ? data.error : data?.error ? [data.error] : [];
     if (!data?.sell_do_lead_id) {
       console.error("Sell.do did not create the lead", JSON.stringify(errors).slice(0, 500));
-      return res.status(502).json({ error: "CRM rejected the lead" });
+      return reply(502, { error: "CRM rejected the lead" });
     }
     console.log(
       "Sell.do lead",
@@ -79,10 +127,10 @@ export default async function handler(req, res) {
       data.selldo_lead_details?.lead_already_exists ? "(existing lead, new enquiry added)" : "(new lead)",
       errors.length ? `warnings: ${JSON.stringify(errors).slice(0, 300)}` : ""
     );
-    return res.status(200).json({ success: true });
+    return reply(200, { success: true });
   } catch (error) {
     console.error("Sell.do request failed", error);
-    return res.status(502).json({ error: "CRM unreachable" });
+    return reply(502, { error: "CRM unreachable" });
   }
 }
 
