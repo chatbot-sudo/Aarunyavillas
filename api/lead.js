@@ -48,11 +48,13 @@ export default async function handler(req, res) {
 
   // Both CRMs get the lead in parallel. The Mintage webhook never fails the
   // request; Sell.do's result decides what the visitor sees.
-  const [sellDo] = await Promise.all([
+  const [sellDo, mintage] = await Promise.all([
     sendToSellDo({ name, email, phone, note, srd, apiKey }),
     sendToMintageCrm({ name, email, phone, note }),
   ]);
-  return res.status(sellDo.status).json(sellDo.body);
+  // `mintage` (sent / skipped / failed) is a non-sensitive status that makes
+  // the webhook checkable from the browser's network tab.
+  return res.status(sellDo.status).json({ ...sellDo.body, mintage });
 }
 
 /**
@@ -64,7 +66,7 @@ async function sendToMintageCrm({ name, email, phone, note }) {
   const base = process.env.MINTAGE_CRM_WEBHOOK_URL;
   if (!base) {
     console.warn("MINTAGE_CRM_WEBHOOK_URL is not configured; skipping Mintage CRM");
-    return;
+    return "skipped";
   }
   try {
     const url = new URL(base);
@@ -86,9 +88,12 @@ async function sendToMintageCrm({ name, email, phone, note }) {
     if (!response.ok) {
       const text = await response.text().catch(() => "");
       console.error("Mintage CRM webhook rejected lead", response.status, text.slice(0, 300));
+      return `failed (${response.status})`;
     }
+    return "sent";
   } catch (error) {
     console.error("Mintage CRM webhook failed", error?.message || error);
+    return "failed";
   }
 }
 
