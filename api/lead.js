@@ -8,6 +8,11 @@
 
 const SELL_DO_ENDPOINT = "https://app.sell.do/api/leads/create";
 
+// Sell.do campaign SRD for the Aarunya website. It routes leads to the right
+// project/team; a ?srd= in the page URL still overrides it per campaign.
+const DEFAULT_SRD = "6affdbe2659e93947bb02747";
+const SRD_RE = /^[a-f0-9]{24}$/i;
+
 const NAME_RE = /^[\p{L}\p{M}\s.'-]{2,60}$/u;
 const PHONE_RE = /^[6-9]\d{9}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -33,7 +38,9 @@ export default async function handler(req, res) {
   const phone = clean(body.phone, 10);
   const email = clean(body.email, 254);
   const note = clean(body.note, 200) || "Website Lead";
-  const srd = clean(body.srd, 100);
+  const requestedSrd = clean(body.srd, 100);
+  // utm_campaign is also passed in as srd by the client; only use real SRD ids.
+  const srd = SRD_RE.test(requestedSrd) ? requestedSrd : process.env.SELLDO_SRD || DEFAULT_SRD;
 
   if (!NAME_RE.test(name) || !PHONE_RE.test(phone) || !EMAIL_RE.test(email) || body.consent !== true) {
     return res.status(400).json({ error: "Invalid lead details" });
